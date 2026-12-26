@@ -7,6 +7,8 @@ try {
     $raw=Join-Path $PSScriptRoot 'entry/src/main/resources/rawfile/desktop.bin'
     $output=Join-Path $PSScriptRoot 'entry/build/default/outputs/default/entry-default-unsigned.hap'
     $dest=Join-Path $PSScriptRoot 'dist/SlayTheSpire-HarmonyOS-unsigned.hap'
+    $linked=Select-String -Path work/gen/all.txt -SimpleMatch 'classes/com/stsvita/backend/RegentRuntime.c' -Quiet
+    if ($linked) { $dest=Join-Path $PSScriptRoot 'dist/SlayTheSpire-HarmonyOS-Regent-unsigned.hap' }
     $expected='A9E35C25678CF3BB7B0F139668F51A61840E4151A195C6851F14F69CB4638CC7'
     if (!(Test-Path -LiteralPath $pack)) { & ./assets.ps1 }
     if ((Get-FileHash -LiteralPath $pack).Hash -ne $expected) { throw 'Wrong resource pack' }
@@ -16,6 +18,7 @@ try {
         & ./build.ps1 -PackageOnly -Studio $Studio
         $zip=[IO.Compression.ZipFile]::OpenRead($output)
         try {
+            if ($linked -and !$zip.GetEntry('resources/rawfile/regent-0.1.34.bin')) { throw 'Missing Regent resources' }
             foreach ($path in 'module.json','ets/modules.abc','libs/arm64-v8a/libslaythespire.so','libs/x86_64/libslaythespire.so','resources/rawfile/desktop.bin') {
                 if (!$zip.GetEntry($path).Length) { throw "Missing $path" }
             }

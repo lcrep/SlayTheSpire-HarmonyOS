@@ -7,8 +7,8 @@ try {
     $hash=(Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash
     if ($hash -ne '66A83E62DB7019910D52B7DA44F8DA9DDA72F3CC3B58E8C8B02E77E057F47174') {throw 'Expected local v2.3.4 desktop jar'}
     $raw=(Get-Item 'entry/src/main/resources/rawfile').FullName
-    Copy-Item '../.tools/freetype/docs/FTL.TXT' -Destination "$raw/FreeType.txt" -Force
-    Copy-Item '../.tools/stb/LICENSE' -Destination "$raw/stb.txt" -Force
+    Copy-Item 'third_party/freetype/docs/FTL.TXT' -Destination "$raw/FreeType.txt" -Force
+    Copy-Item 'third_party/stb/LICENSE' -Destination "$raw/stb.txt" -Force
     $dirs='achievements','audio','beyondScene','bottomScene','cards','cardui','changelog','cityScene','endingScene','font','images','localization','oldCards','orbs','powers','shaders','title','vfx'
     $loose='default.fnt','default.png','particle.png','pre_particle.png','splash.jpg','uiskin.atlas','uiskin.json','uiskin.png','sfd.ser','build.properties'
     [IO.Directory]::CreateDirectory((Join-Path $PWD 'work'))|Out-Null

@@ -1,5 +1,10 @@
 ## 1.1.0 更新内容
 
+- 移除主菜单的「补丁内容清单」，更新储君选角头像。
+- 修复部分对局时间无法解析时进入「统计内容」的「历史记录」会退出游戏的问题。
+- 主菜单新增「Mods」，可开关默认启用的「重开本房间」。储君实验版另支持启用储君及其前置组件。
+- 修复从牌库进入卡牌详情后直接点「查看升级版」会关闭弹窗的问题。点复选框或文字可切换预览。
+- 储君实验版支持显示卡牌大图和说明中的星星图标。「崇拜」获得 2 颗星星，升级后获得 3 颗。
 - 「重开本房间」按钮移至「返回」上方，样式与「返回」一致。
 - 支持重开涅奥、事件房、商店、休息处、普通宝箱房和 Boss 战后的宝箱房。
 - 新增独立的「全解锁」存档，解锁四名角色、卡牌、遗物和进阶 20。
@@ -18,6 +23,16 @@
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 当前版本 **1.1.0**，基于桌面版 **2.3.4**，支持 `arm64-v8a` 和 `x86_64`。独立 HAP 已内置资源，默认未签名。真机安装前需完成签名。
+
+## Mods
+
+在游戏主菜单点击「设定」上方的「Mods」。点按整行可以切换选项，点「保存」后所有存档栏共用这份配置。「取消」放弃本次修改。「全部禁用」也需要保存才生效。
+
+- **重开本房间**是内置功能，默认开启。关闭后，局内设定不再显示重开按钮，也不再记录进房快照。
+- **储君**默认关闭。在储君实验版修改「储君」开关后，点击「保存并重启」。游戏重启后，标准模式选角页会增加或移除第五名角色。前置组件由构建脚本和启动逻辑自动管理。旧配置只读取储君本身的开关。普通版只保存工坊选项。
+- **异常恢复**。若游戏显示错误页，或下次启动时系统报告上次崩溃，可以选择「禁用所有 Mods」再启动。这个操作也会关闭「重开本房间」，保留存档。需要继续储君对局时，请重新启用储君。
+
+建议在结束一局后切换工坊配置。继续储君存档时，请使用储君实验版并保持储君开启。两个版本使用同一应用标识，安装前请备份存档。
 
 ## 重开本房间
 
@@ -90,17 +105,58 @@
 
 ## 构建与验证
 
-以下命令适用于当前 Windows 工作区。在项目根目录打开 PowerShell，确认已安装 DevEco Studio 和 HarmonyOS 命令行工具，且能执行 `hvigorw`。构建脚本依赖同级目录中的 `demo/java/lib`、`stspsvita`、`.tools` 以及本地桌面版文件 `../Slay.the.Spire1-v2.3.4/desktop-1.0.jar`。脚本会校验 JAR 和资源包的摘要。
+在 Windows 项目根目录打开 PowerShell，准备 DevEco Studio、HarmonyOS SDK/NDK 和本地桌面版文件 `../Slay.the.Spire1-v2.3.4/desktop-1.0.jar`。脚本校验游戏 JAR 和资源包的摘要。以下示例使用本机的 DevEco Studio 路径，请按安装位置调整。
+
+项目在 [third_party](third_party/README.md) 中保存 STSPSVita、FreeType、stb 的构建源码和储君所需的工坊 JAR。普通版和储君版共用 STSPSVita 的 Java 后端、TeaVM 转译适配和原生接口。手机上无需安装 Java、Steam 或 STSPSVita。
+
+首次运行 `prepare.ps1` 或完整构建时，脚本按 [dependencies.lock.json](dependencies.lock.json) 从 Maven Central 恢复 29 个 Java 库到 `work/deps/java/`，逐个校验 SHA-256。缓存完整时不联网。无需另外安装 Maven 或 Gradle。可单独执行以下命令预先下载或检查缓存。
+
+```powershell
+./scripts/restore-deps.ps1
+./scripts/restore-deps.ps1 -Offline
+```
+
+离线机器可先把另一台机器的 `work/deps/java/` 复制到本地，再运行 `./scripts/restore-deps.ps1 -SourceDirectory 'D:\offline\java' -Offline`。指定的目录应直接包含各个 JAR。若使用 Maven 镜像，可以先用 `-Repository` 指定仓库根地址。以上方式共用同一份锁文件。
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-./build.ps1
-./tests/run.ps1
-./standalone.ps1
+$studio = 'D:\software\DevEco Studio'
+$ndk = "$studio\sdk\default\openharmony\native"
+./build.ps1 -Studio $studio -Ndk $ndk
+./tests/run.ps1 -Ndk $ndk -Jdk "$studio\jbr"
+./standalone.ps1 -Studio $studio
 ./verify.ps1 -Standalone
 ```
 
 修改 Java 源码后需先运行 `./build.ps1` 重新生成并编译两个架构的原生库。`./standalone.ps1` 会复用已编译的库并内置资源。请从 `dist/SlayTheSpire-HarmonyOS-unsigned.hap` 取独立包。脚本结束时可能重新生成供模拟器使用的精简包，`entry/build` 中的 HAP 可能不含资源。
+
+### 构建储君实验版
+
+以下命令默认使用仓库中的四个 JAR 和可编辑的储君素材。
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$studio = 'D:\software\DevEco Studio'
+$ndk = "$studio\sdk\default\openharmony\native"
+./build.ps1 -Studio $studio -Ndk $ndk -Regent
+./tests/run.ps1 -Ndk $ndk -Jdk "$studio\jbr"
+./standalone.ps1 -Studio $studio
+./verify.ps1 -Standalone
+```
+
+独立包位于 `dist/SlayTheSpire-HarmonyOS-Regent-unsigned.hap`。构建使用本地[储君](https://steamcommunity.com/sharedfiles/filedetails/?id=3859786314) 0.1.34、StSLib 2.12.0、BaseMod 5.56.0 和 ModTheSpire 3.30.3。更新工坊文件后请先核对版本和适配代码，再重新构建。
+
+`mods/regent/LinkRegent.java` 在构建时处理桌面字节码，`RegentRuntime.java` 根据启动时的开关注册角色、卡牌、遗物、药水和战斗逻辑。仅适配储君需要的部分框架接口，设备端不支持任意加载 JAR。依赖桌面反射的部分卡牌说明着色采用游戏默认显示。完整流程和全部卡牌组合仍需测试。
+
+### Mods 目录与离线检查
+
+`mods/catalog.json` 维护菜单条目、版本、依赖和内置 JAR 的 SHA-256。单独执行 `./prepare-regent.ps1` 可校验内置 JAR 并在 `work/regent/` 生成资源包和输入清单。HAP 中只包含转译后的原生代码和资源包，不放入桌面 JAR。
+
+编辑储君图片、动画或中英文文本时，修改 `mods/regent/assets/sts2_regent/` 下与原 JAR 同名的文件。选角头像使用 `mods/regent/button.png` 覆盖原图，君王之剑另用 `mods/regent/blade/`。构建时按原 JAR 的资源列表和顺序读取，缺少文件会报错。单独添加新文件需要在打包脚本中登记。
+
+如需对照外部工坊版本，可向 `./prepare-regent.ps1` 或 `./build.ps1 -Regent` 显式传入 `-Workshop 'F:\steam\steamapps\workshop\content\646570'`。本次构建将读取外部 JAR 及其中的素材，仍应用本项目的头像和剑贴图。该选项不会更新仓库里的文件。
+
+运行 `./tests/mods.ps1 -Jdk "$studio\jbr"` 可以独立测试菜单、升级预览和重开开关。可用 `-DesktopJar` 覆盖游戏路径，或用 `-Asm` 指定已有的 ASM 类路径并跳过自动恢复。该测试使用桌面版 Gson，完整后端和真机仍需单独验证。
 
 ### 验证范围
 

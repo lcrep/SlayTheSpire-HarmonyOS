@@ -1,10 +1,15 @@
-HAP SHA256 ED6F3AB405514E84B78387946205A1DEEE2C62837BD066A17851201693B581D7
-HAP bytes 457376215
+HAP SHA256 A8023A9B7949FC256F8112C8419B7D2B921112B8074816A5E9114A6633EDB8DC
+HAP bytes 495700355
 Bundle org.local.slaythespire 1.1.0 (1001000), packaged icon matches app_icon.png
-libs/x86_64/libslaythespire.so 30128464 bytes, ELF machine 62
-libs/arm64-v8a/libslaythespire.so 30716576 bytes, ELF machine 183
+Regent cache key, 336 resources and all eleven BladeVfx textures verified.
+libs/x86_64/libslaythespire.so 32719016 bytes, ELF machine 62
+libs/arm64-v8a/libslaythespire.so 33355040 bytes, ELF machine 183
 Embedded resource pack and both native libraries match the local build.
-TeaVM C inputs 3188, com/megacrit entries 2096
+TeaVM C inputs 3536, com/megacrit entries 2096
 Resource pack 393808411 bytes SHA256 A9E35C25678CF3BB7B0F139668F51A61840E4151A195C6851F14F69CB4638CC7
 AOT display, touch preference and combat hook checks passed.
+Regent card and preview star renderers present.
+AOT card preview touch order checked.
+AOT crash recovery, restart and run history hooks present.
+AOT Mods menu and room restart preference hooks present.
 Package checks only. Runtime not verified.

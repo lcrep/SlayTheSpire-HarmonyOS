@@ -16,6 +16,7 @@ class RestartTest extends URLClassLoader {
     static final String MENU=ROOT+"screens.mainMenu.MainMenuScreen";
     static final String INPUT=ROOT+"helpers.input.InputHelper";
     static final String ROLE=ROOT+"characters.AbstractPlayer$PlayerClass";
+    static final String DESKTOP=System.getProperty("restart.desktop");
     static final Set<String> empty=Set.of("screens.options.SettingsScreen","screens.options.OptionsPanel",
         "screens.options.ConfirmPopup","rooms.AbstractRoom","rooms.MonsterRoom","rooms.MonsterRoomElite",
         "rooms.MonsterRoomBoss","characters.AbstractPlayer","characters.Ironclad","core.AbstractCreature",
@@ -25,11 +26,15 @@ class RestartTest extends URLClassLoader {
     static final Set<String> stubs=Set.of("VitaNatives.log","OptionsPanel.update","ConfirmPopup.update",
         "AbstractRoom.clearEvent","MusicMaster.fadeAll","AbstractDungeon.closeCurrentScreen",
         "MainMenuScreen.fadeOutMusic","MainMenuScreen.update","CardCrawlGame.fadeToBlack");
+    static URL[] classPath() throws Exception {
+        var urls=new ArrayList<URL>();
+        urls.add(Path.of(System.getProperty("restart.classes","work/classes")).toUri().toURL());
+        if (DESKTOP==null) urls.add(Path.of("work/classes").toUri().toURL());
+        urls.add(Path.of(DESKTOP==null ? "../Slay.the.Spire1-v2.3.4/desktop-1.0.jar" : DESKTOP).toUri().toURL());
+        return urls.toArray(URL[]::new);
+    }
     RestartTest() throws Exception {
-        super(new URL[]{Path.of(System.getProperty("restart.classes","work/classes")).toUri().toURL(),
-                Path.of("work/classes").toUri().toURL(),
-                Path.of("../Slay.the.Spire1-v2.3.4/desktop-1.0.jar").toUri().toURL()},
-                ClassLoader.getPlatformClassLoader());
+        super(classPath(),ClassLoader.getPlatformClassLoader());
     }
     protected Class<?> findClass(String name) throws ClassNotFoundException {
         boolean blank=empty.contains(name.replace(ROOT,""));
@@ -155,8 +160,10 @@ class RestartTest extends URLClassLoader {
     }
     void run() throws Exception {
         checkDungeonReset();
-        checkSlowFrame();
-        loadClass("com.stsvita.gen.TypeManifest").getMethod("install").invoke(null);
+        if (DESKTOP==null) {
+            checkSlowFrame();
+            loadClass("com.stsvita.gen.TypeManifest").getMethod("install").invoke(null);
+        } else System.out.println("Desktop-only check: standard Gson, no VitaGraphics timing test");
         String config=ROOT+"core.Settings";
         set(config,"WIDTH",1920);
         set(config,"HEIGHT",1080);
@@ -181,6 +188,9 @@ class RestartTest extends URLClassLoader {
         set(GAME,"mode",get(GAME+"$GameMode","GAMEPLAY"));
         set(GAME,"music",make("audio.MusicMaster"));
         set(GAME,"saveSlot",1);
+        var prefs=make("helpers.Prefs");
+        set(GAME,"saveSlotPref",prefs);
+        var toggle=prefs.getClass().getMethod("putBoolean",String.class,boolean.class);
         var player=make("characters.Ironclad");
         var hero=get(ROLE,"IRONCLAD");
         set(player,"chosenClass",hero);
@@ -226,6 +236,11 @@ class RestartTest extends URLClassLoader {
             set(GAME,"loadingSave",false);
             set(FILES,"fixture",valid);
             open.invoke(null);
+            toggle.invoke(prefs,"HARMONY_MOD_room_restart",false);
+            tap(160,160);
+            reset.invoke(null);
+            check(!(boolean)get(GAME,"startOver"),"disabled restart accepted a tap in "+scenario);
+            toggle.invoke(prefs,"HARMONY_MOD_room_restart",true);
             tap(160,1270);
             check(!(boolean)get(GAME,"startOver"),"drag out");
             var popup=settings.getClass().getField("exitPopup").get(settings);

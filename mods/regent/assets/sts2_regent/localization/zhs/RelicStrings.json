@@ -1,0 +1,72 @@
+{
+ "sts2_regent:DivineRight": {
+  "NAME": "天赋君权",
+  "FLAVOR": "王冠的重量，就是这份权力的代价。",
+  "DESCRIPTIONS": [
+   "在每场战斗开始时，获得 3 点辉星。"
+  ]
+ },
+ "sts2_regent:FencingManual": {
+  "NAME": "击剑指南",
+  "FLAVOR": "第一课：剑不是用来握的，是用来命令的。",
+  "DESCRIPTIONS": [
+   "在每场战斗开始时，铸造 10。"
+  ]
+ },
+ "sts2_regent:GalacticDust": {
+  "NAME": "星系尘埃",
+  "FLAVOR": "群星燃尽之后，剩下的都在你手里。",
+  "DESCRIPTIONS": [
+   "每消耗 10 点辉星，就获得 10 点格挡。"
+  ]
+ },
+ "sts2_regent:LunarPastry": {
+  "NAME": "月亮糕点",
+  "FLAVOR": "咬一口，天上就少一颗。",
+  "DESCRIPTIONS": [
+   "在你的回合结束时，获得 1 点辉星。"
+  ]
+ },
+ "sts2_regent:MiniRegent": {
+  "NAME": "迷你储君",
+  "FLAVOR": "他一直在你肩上点头，表示同意。",
+  "DESCRIPTIONS": [
+   "每回合你第一次花费辉星时，获得 1 点力量。"
+  ]
+ },
+ "sts2_regent:OrangeDough": {
+  "NAME": "橙色团块",
+  "FLAVOR": "闻起来像王座，摸起来像面团。",
+  "DESCRIPTIONS": [
+   "在每场战斗开始时，将 2 张随机无色牌加入你的手牌。"
+  ]
+ },
+ "sts2_regent:Regalite": {
+  "NAME": "君王矿石",
+  "FLAVOR": "凡他触碰过的金属，都想成为剑。",
+  "DESCRIPTIONS": [
+   "每回合你第一次生成一张牌时，获得 4 点格挡。"
+  ]
+ },
+ "sts2_regent:VitruvianMinion": {
+  "NAME": "维特鲁威仆从",
+  "FLAVOR": "完美比例，完美服从。",
+  "DESCRIPTIONS": [
+   "名字中有“仆从”的卡牌造成双倍的伤害与格挡。"
+  ]
+ },
+ "sts2_regent:ArchaicTooth": {
+  "NAME": "古老牙齿",
+  "FLAVOR": "它咬住的是时间，不是骨头。",
+  "DESCRIPTIONS": [
+   "拾起时，将牌组中的所有 陨星 替换为 流星雨。"
+  ]
+ },
+ "sts2_regent:DustyTome": {
+  "NAME": "尘封魔典",
+  "FLAVOR": "封条早已朽烂，里面的东西还在等一个王。",
+  "DESCRIPTIONS": [
+   "拾起时，获得 1 张 封印王座+。"
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "sts2_regent:KingsCourage": {
+    "NAME": "Kings Courage",
+    "DESCRIPTIONS": [
+      "Forge ",
+      "."
+    ]
+  },
+  "sts2_regent:StarPotion": {
+    "NAME": "Star Potion",
+    "DESCRIPTIONS": [
+      "Gain ",
+      " Stars."
+    ]
+  }
+}

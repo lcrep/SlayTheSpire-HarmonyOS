@@ -42,6 +42,10 @@ public final class RoomRestart {
 
     // POST_NEOW replaces the normal autosave once a blessing is taken.
     public static void capture(String json, SaveFile save) {
+        if (!ModSelection.restartEnabled(CardCrawlGame.saveSlotPref)) {
+            entryJson=null;
+            return;
+        }
         if (NeowRoom.class.getName().equals(save.current_room) && save.chose_neow_reward) return;
         // Keep immutable JSON only. Loading mutates the lists inside SaveFile.
         entryJson=null;
@@ -66,7 +70,8 @@ public final class RoomRestart {
         if (CardCrawlGame.mode!=CardCrawlGame.GameMode.GAMEPLAY || CardCrawlGame.loadingSave
                 || AbstractDungeon.screen!=AbstractDungeon.CurrentScreen.SETTINGS
                 || !AbstractDungeon.isScreenUp || AbstractDungeon.loading_post_combat
-                || AbstractDungeon.isFadingOut || AbstractDungeon.isFadingIn) return false;
+                || AbstractDungeon.isFadingOut || AbstractDungeon.isFadingIn
+                || !ModSelection.restartEnabled(CardCrawlGame.saveSlotPref)) return false;
         var settings=AbstractDungeon.settingsScreen;
         var player=AbstractDungeon.player;
         var node=AbstractDungeon.currMapNode;
@@ -166,7 +171,7 @@ public final class RoomRestart {
                 var unlocks=SaveHelper.getPrefs("STSUnlocks");
                 var player=SaveHelper.getPrefs("STSPlayer");
                 for (String id:new String[]{"The Silent","Defect","Watcher"}) unlocks.putInteger(id,2);
-                for (PlayerClass c:PlayerClass.values()) {
+                for (PlayerClass c:new PlayerClass[]{PlayerClass.IRONCLAD,PlayerClass.THE_SILENT,PlayerClass.DEFECT,PlayerClass.WATCHER}) {
                     progress.putInteger(c+"UnlockLevel",5);
                     player.putBoolean(c.name()+"_WIN",true);
                     for (int level=0;level<5;level++)

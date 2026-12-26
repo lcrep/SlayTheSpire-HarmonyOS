@@ -1,0 +1,16 @@
+{
+  "sts2_regent:KingsCourage": {
+    "NAME": "王之勇气",
+    "DESCRIPTIONS": [
+      "铸造 ",
+      " 。"
+    ]
+  },
+  "sts2_regent:StarPotion": {
+    "NAME": "星之药水",
+    "DESCRIPTIONS": [
+      "获得 ",
+      " 点 辉星 。"
+    ]
+  }
+}

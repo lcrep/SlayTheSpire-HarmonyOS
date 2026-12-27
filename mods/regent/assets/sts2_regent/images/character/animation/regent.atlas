@@ -1,0 +1,362 @@
+regent.png
+size: 1905,490
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+throne_bottom
+  rotate: false
+  xy: 2, 2
+  size: 206, 415
+  orig: 206, 415
+  offset: 0, 0
+  index: -1
+throne bottom highlights
+  rotate: false
+  xy: 210, 2
+  size: 203, 413
+  orig: 203, 413
+  offset: 0, 0
+  index: -1
+throne top
+  rotate: false
+  xy: 415, 2
+  size: 153, 323
+  orig: 153, 323
+  offset: 0, 0
+  index: -1
+throne top highlights
+  rotate: false
+  xy: 570, 2
+  size: 179, 323
+  orig: 179, 323
+  offset: 0, 0
+  index: -1
+death flash
+  rotate: false
+  xy: 751, 2
+  size: 210, 251
+  orig: 210, 251
+  offset: 0, 0
+  index: -1
+leg bottom
+  rotate: false
+  xy: 963, 2
+  size: 82, 107
+  orig: 82, 107
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 1047, 2
+  size: 69, 106
+  orig: 69, 106
+  offset: 0, 0
+  index: -1
+left guy
+  rotate: false
+  xy: 1118, 2
+  size: 82, 105
+  orig: 82, 105
+  offset: 0, 0
+  index: -1
+leg top bottom
+  rotate: false
+  xy: 1202, 2
+  size: 87, 105
+  orig: 87, 105
+  offset: 0, 0
+  index: -1
+left guy highlights
+  rotate: false
+  xy: 1291, 2
+  size: 82, 103
+  orig: 82, 103
+  offset: 0, 0
+  index: -1
+leg top
+  rotate: false
+  xy: 1375, 2
+  size: 87, 100
+  orig: 87, 100
+  offset: 0, 0
+  index: -1
+right guy
+  rotate: false
+  xy: 1464, 2
+  size: 88, 97
+  orig: 88, 97
+  offset: 0, 0
+  index: -1
+right guy highlights
+  rotate: false
+  xy: 1554, 2
+  size: 78, 95
+  orig: 78, 95
+  offset: 0, 0
+  index: -1
+regent death pop
+  rotate: false
+  xy: 1634, 2
+  size: 131, 86
+  orig: 131, 86
+  offset: 0, 0
+  index: -1
+inner_light
+  rotate: false
+  xy: 1767, 2
+  size: 91, 80
+  orig: 91, 80
+  offset: 0, 0
+  index: -1
+top arm 2
+  rotate: false
+  xy: 1860, 2
+  size: 43, 77
+  orig: 43, 77
+  offset: 0, 0
+  index: -1
+throne shadows
+  rotate: false
+  xy: 2, 419
+  size: 206, 69
+  orig: 206, 69
+  offset: 0, 0
+  index: -1
+top arm 1
+  rotate: false
+  xy: 210, 419
+  size: 40, 69
+  orig: 40, 69
+  offset: 0, 0
+  index: -1
+leg bottom bottom
+  rotate: false
+  xy: 252, 419
+  size: 75, 68
+  orig: 75, 68
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 329, 419
+  size: 264, 64
+  orig: 264, 64
+  offset: 0, 0
+  index: -1
+bottom arm 1
+  rotate: false
+  xy: 595, 419
+  size: 33, 62
+  orig: 33, 62
+  offset: 0, 0
+  index: -1
+right guy bottom arm highlights
+  rotate: false
+  xy: 630, 419
+  size: 93, 58
+  orig: 93, 58
+  offset: 0, 0
+  index: -1
+bod
+  rotate: false
+  xy: 725, 419
+  size: 54, 57
+  orig: 54, 57
+  offset: 0, 0
+  index: -1
+fist swish
+  rotate: false
+  xy: 781, 419
+  size: 23, 55
+  orig: 23, 55
+  offset: 0, 0
+  index: -1
+left guy top arm
+  rotate: false
+  xy: 806, 419
+  size: 52, 54
+  orig: 52, 54
+  offset: 0, 0
+  index: -1
+left guy top arm highlights
+  rotate: false
+  xy: 860, 419
+  size: 47, 51
+  orig: 47, 51
+  offset: 0, 0
+  index: -1
+right guy bottom arm
+  rotate: false
+  xy: 909, 419
+  size: 19, 51
+  orig: 19, 51
+  offset: 0, 0
+  index: -1
+right guy top arm
+  rotate: false
+  xy: 930, 419
+  size: 37, 51
+  orig: 37, 51
+  offset: 0, 0
+  index: -1
+right guy top arm highlights
+  rotate: false
+  xy: 969, 419
+  size: 32, 48
+  orig: 32, 48
+  offset: 0, 0
+  index: -1
+bottom arm 2
+  rotate: false
+  xy: 1003, 419
+  size: 54, 45
+  orig: 54, 45
+  offset: 0, 0
+  index: -1
+bottom hand freaked
+  rotate: false
+  xy: 1059, 419
+  size: 30, 41
+  orig: 30, 41
+  offset: 0, 0
+  index: -1
+neck
+  rotate: false
+  xy: 1091, 419
+  size: 34, 34
+  orig: 34, 34
+  offset: 0, 0
+  index: -1
+bubble
+  rotate: false
+  xy: 1127, 419
+  size: 31, 31
+  orig: 31, 31
+  offset: 0, 0
+  index: -1
+top hand 1
+  rotate: false
+  xy: 1160, 419
+  size: 33, 31
+  orig: 33, 31
+  offset: 0, 0
+  index: -1
+anger
+  rotate: false
+  xy: 1195, 419
+  size: 27, 30
+  orig: 27, 30
+  offset: 0, 0
+  index: -1
+star eye
+  rotate: false
+  xy: 1224, 419
+  size: 23, 30
+  orig: 23, 30
+  offset: 0, 0
+  index: -1
+bottm fist
+  rotate: false
+  xy: 1249, 419
+  size: 24, 29
+  orig: 24, 29
+  offset: 0, 0
+  index: -1
+hand copy
+  rotate: false
+  xy: 1275, 419
+  size: 28, 29
+  orig: 28, 29
+  offset: 0, 0
+  index: -1
+top fist
+  rotate: false
+  xy: 1305, 419
+  size: 33, 28
+  orig: 33, 28
+  offset: 0, 0
+  index: -1
+bottom fingers
+  rotate: false
+  xy: 1340, 419
+  size: 23, 26
+  orig: 23, 26
+  offset: 0, 0
+  index: -1
+bottom hand
+  rotate: false
+  xy: 1365, 419
+  size: 30, 25
+  orig: 30, 25
+  offset: 0, 0
+  index: -1
+hand
+  rotate: false
+  xy: 1397, 419
+  size: 45, 24
+  orig: 45, 24
+  offset: 0, 0
+  index: -1
+l shoulder
+  rotate: false
+  xy: 1444, 419
+  size: 32, 24
+  orig: 32, 24
+  offset: 0, 0
+  index: -1
+sparkle 3
+  rotate: false
+  xy: 1478, 419
+  size: 15, 22
+  orig: 15, 22
+  offset: 0, 0
+  index: -1
+mad eye
+  rotate: false
+  xy: 1495, 419
+  size: 22, 20
+  orig: 22, 20
+  offset: 0, 0
+  index: -1
+normal eye
+  rotate: false
+  xy: 1519, 419
+  size: 23, 17
+  orig: 23, 17
+  offset: 0, 0
+  index: -1
+half eye
+  rotate: false
+  xy: 1544, 419
+  size: 22, 16
+  orig: 22, 16
+  offset: 0, 0
+  index: -1
+r shoulder
+  rotate: false
+  xy: 1568, 419
+  size: 21, 16
+  orig: 21, 16
+  offset: 0, 0
+  index: -1
+chain
+  rotate: false
+  xy: 1591, 419
+  size: 33, 15
+  orig: 33, 15
+  offset: 0, 0
+  index: -1
+belt
+  rotate: false
+  xy: 1626, 419
+  size: 38, 11
+  orig: 38, 11
+  offset: 0, 0
+  index: -1
+minion sweat
+  rotate: false
+  xy: 1666, 419
+  size: 9, 5
+  orig: 9, 5
+  offset: 0, 0
+  index: -1

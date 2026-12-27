@@ -1,0 +1,72 @@
+{
+  "sts2_regent:DivineRight": {
+    "NAME": "Divine Right",
+    "FLAVOR": "The weight of a crown is the price of this power.",
+    "DESCRIPTIONS": [
+      "At the start of each combat, gain #b3 #yStars."
+    ]
+  },
+  "sts2_regent:ArchaicTooth": {
+    "NAME": "Archaic Tooth",
+    "FLAVOR": "It bites time, not bone.",
+    "DESCRIPTIONS": [
+      "Upon pickup, replace every #yFalling Star in your deck with #yMeteor Shower. Upgraded ones become upgraded Meteor Showers."
+    ]
+  },
+  "sts2_regent:DustyTome": {
+    "NAME": "Dusty Tome",
+    "FLAVOR": "The seal rotted long ago. What it holds is still waiting for a king.",
+    "DESCRIPTIONS": [
+      "Upon pickup, obtain 1 #yThe Sealed Throne+."
+    ]
+  },
+  "sts2_regent:FencingManual": {
+    "NAME": "Fencing Manual",
+    "FLAVOR": "Lesson one: a blade is not held. It is commanded.",
+    "DESCRIPTIONS": [
+      "At the start of each combat, #yForge #b10."
+    ]
+  },
+  "sts2_regent:GalacticDust": {
+    "NAME": "Galactic Dust",
+    "FLAVOR": "When the stars burn out, what is left is in your hand.",
+    "DESCRIPTIONS": [
+      "Whenever you spend #b10 #yStars, gain #b10 Block."
+    ]
+  },
+  "sts2_regent:LunarPastry": {
+    "NAME": "Lunar Pastry",
+    "FLAVOR": "Every bite costs the sky a star.",
+    "DESCRIPTIONS": [
+      "At the end of your turn, gain #b1 #yStar."
+    ]
+  },
+  "sts2_regent:MiniRegent": {
+    "NAME": "Mini Regent",
+    "FLAVOR": "He nods along on your shoulder, always agreeing.",
+    "DESCRIPTIONS": [
+      "The first time you spend #yStars each turn, gain #b1 Strength."
+    ]
+  },
+  "sts2_regent:OrangeDough": {
+    "NAME": "Orange Dough",
+    "FLAVOR": "Smells like a throne. Feels like dough.",
+    "DESCRIPTIONS": [
+      "At the start of each combat, add #b2 random Colorless cards into your hand."
+    ]
+  },
+  "sts2_regent:Regalite": {
+    "NAME": "Regalite",
+    "FLAVOR": "Every metal he touches wants to become a sword.",
+    "DESCRIPTIONS": [
+      "The first time you generate a card each turn, gain #b4 Block."
+    ]
+  },
+  "sts2_regent:VitruvianMinion": {
+    "NAME": "Vitruvian Minion",
+    "FLAVOR": "Perfect proportions. Perfect obedience.",
+    "DESCRIPTIONS": [
+      "Cards with #yMinion in their name deal and gain double damage and Block."
+    ]
+  }
+}

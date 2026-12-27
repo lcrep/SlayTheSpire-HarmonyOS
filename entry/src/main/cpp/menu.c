@@ -19,8 +19,10 @@ static pthread_cond_t ready=PTHREAD_COND_INITIALIZER;
 static NativeResourceManager *resources;
 static char root[512];
 static bool started;
-enum { PREPARING=0, RUNNING=1, MISSING=-1, FAILED=-2, DONE=2 };
+enum { PREPARING=0, RUNNING=1, MISSING=-1, FAILED=-2, DONE=2, RESTART=3 };
 static atomic_int state;
+void sts_request_restart(void) { state=RESTART; }
+void sts_game_failed(void) { state=FAILED; }
 static void *window;
 static unsigned generation, attached;
 static EGLDisplay display=EGL_NO_DISPLAY;
@@ -179,7 +181,7 @@ static void *run_game(void *arg) {
     char *argv[]={"slaythespire",NULL};
     LOG("TeaVM C start");
     menu_start(1,argv);
-    state=state==RUNNING ? DONE : FAILED;
+    if (state!=RESTART) state=state==RUNNING ? DONE : FAILED;
     audio_release();
     LOG("TeaVM returned");
     detach();

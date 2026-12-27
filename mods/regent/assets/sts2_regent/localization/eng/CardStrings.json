@@ -1,0 +1,409 @@
+{
+  "sts2_regent:StrikeRegent": {
+    "NAME": "Strike",
+    "DESCRIPTION": "Deal !D! damage."
+  },
+  "sts2_regent:DefendRegent": {
+    "NAME": "Defend",
+    "DESCRIPTION": "Gain !B! Block."
+  },
+  "sts2_regent:FallingStar": {
+    "NAME": "Falling Star",
+    "DESCRIPTION": "Deal !D! damage. NL Apply 1 Weak. NL Apply 1 Vulnerable."
+  },
+  "sts2_regent:Venerate": {
+    "NAME": "Venerate",
+    "DESCRIPTION": "Gain 2 Stars.",
+    "UPGRADE_DESCRIPTION": "Gain 3 Stars."
+  },
+  "sts2_regent:Alignment": {
+    "NAME": "Alignment",
+    "DESCRIPTION": "Gain [W] [W].",
+    "UPGRADE_DESCRIPTION": "Gain [W] [W] [W]."
+  },
+  "sts2_regent:AstralPulse": {
+    "NAME": "Astral Pulse",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies 2 times."
+  },
+  "sts2_regent:Bulwark": {
+    "NAME": "Bulwark",
+    "DESCRIPTION": "Gain !B! Block. NL Forge 10.",
+    "UPGRADE_DESCRIPTION": "Gain !B! Block. NL Forge 13."
+  },
+  "sts2_regent:CelestialMight": {
+    "NAME": "Celestial Might",
+    "DESCRIPTION": "Deal !D! damage 3 times.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage 4 times."
+  },
+  "sts2_regent:CloakOfStars": {
+    "NAME": "Cloak of Stars",
+    "DESCRIPTION": "Gain !B! Block."
+  },
+  "sts2_regent:Comet": {
+    "NAME": "Comet",
+    "DESCRIPTION": "Deal !D! damage. NL Apply 3 Weak. NL Apply 3 Vulnerable."
+  },
+  "sts2_regent:Conqueror": {
+    "NAME": "Conqueror",
+    "DESCRIPTION": "NL Forge 4. NL Your Sovereign Blade deals double damage to enemies this turn.",
+    "UPGRADE_DESCRIPTION": "NL Forge 6. NL Your Sovereign Blade deals double damage to enemies this turn."
+  },
+  "sts2_regent:Devastate": {
+    "NAME": "Devastate",
+    "DESCRIPTION": "Deal !D! damage."
+  },
+  "sts2_regent:GammaBlast": {
+    "NAME": "Gamma Blast",
+    "DESCRIPTION": "Deal !D! damage. NL Apply 2 Weak. NL Apply 2 Vulnerable."
+  },
+  "sts2_regent:GatherLight": {
+    "NAME": "Gather Light",
+    "DESCRIPTION": "Gain !B! Block. NL Gain 1 Star."
+  },
+  "sts2_regent:KnowThyPlace": {
+    "NAME": "Know Thy Place",
+    "DESCRIPTION": "Apply 1 Weak. NL Apply 1 Vulnerable."
+  },
+  "sts2_regent:LunarBlast": {
+    "NAME": "Lunar Blast",
+    "DESCRIPTION": "Deals !D! additional damage for each Skill you have played this turn."
+  },
+  "sts2_regent:ManifestAuthority": {
+    "NAME": "Manifest Authority",
+    "DESCRIPTION": "Gain !B! Block. NL Add a random Colorless card into your hand.",
+    "UPGRADE_DESCRIPTION": "Gain !B! Block. NL Add a random upgraded Colorless card into your hand."
+  },
+  "sts2_regent:MeteorShower": {
+    "NAME": "Meteor Shower",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. NL Apply 2 Weak and Vulnerable to ALL enemies."
+  },
+  "sts2_regent:ParticleWall": {
+    "NAME": "Particle Wall",
+    "DESCRIPTION": "Gain !B! Block. NL Return this card to your hand."
+  },
+  "sts2_regent:Prophesize": {
+    "NAME": "Prophesize",
+    "DESCRIPTION": "Draw 6 cards.",
+    "UPGRADE_DESCRIPTION": "Draw 9 cards."
+  },
+  "sts2_regent:Radiate": {
+    "NAME": "Radiate",
+    "DESCRIPTION": "Deals !D! damage to ALL enemies for each Star you gained this turn."
+  },
+  "sts2_regent:Resonance": {
+    "NAME": "Resonance",
+    "DESCRIPTION": "Gain 1 Strength. ALL enemies lose 1 Strength.",
+    "UPGRADE_DESCRIPTION": "Gain 2 Strength. ALL enemies lose 1 Strength."
+  },
+  "sts2_regent:RoyalGamble": {
+    "NAME": "Royal Gamble",
+    "DESCRIPTION": "Gain 9 Stars."
+  },
+  "sts2_regent:SevenStars": {
+    "NAME": "Seven Stars",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies 7 times."
+  },
+  "sts2_regent:ShiningStrike": {
+    "NAME": "Shining Strike",
+    "DESCRIPTION": "Deal !D! damage. NL Gain 2 Stars. NL Put this card on top of your draw pile."
+  },
+  "sts2_regent:SolarStrike": {
+    "NAME": "Solar Strike",
+    "DESCRIPTION": "Deal !D! damage. NL Gain 1 Star.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Gain 2 Stars."
+  },
+  "sts2_regent:SpoilsOfBattle": {
+    "NAME": "Spoils of Battle",
+    "DESCRIPTION": "Forge 6. NL Draw 2 cards.",
+    "UPGRADE_DESCRIPTION": "Forge 9. NL Draw 2 cards."
+  },
+  "sts2_regent:Stardust": {
+    "NAME": "Stardust",
+    "DESCRIPTION": "Deal !D! damage to a random enemy X times."
+  },
+  "sts2_regent:SummonForth": {
+    "NAME": "Summon Forth",
+    "DESCRIPTION": "Put your Sovereign Blade into your hand, wherever it is. NL Forge 8.",
+    "UPGRADE_DESCRIPTION": "Put your Sovereign Blade into your hand, wherever it is. NL Forge 11."
+  },
+  "sts2_regent:TheSmith": {
+    "NAME": "The Smith",
+    "DESCRIPTION": "Forge 30.",
+    "UPGRADE_DESCRIPTION": "Forge 40."
+  },
+  "sts2_regent:WroughtInWar": {
+    "NAME": "Wrought in War",
+    "DESCRIPTION": "Deal !D! damage. NL Forge 7.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Forge 9."
+  },
+  "sts2_regent:BigBang": {
+    "NAME": "Big Bang",
+    "DESCRIPTION": "Draw 1 card. NL Gain [W]. NL Gain 1 Star. NL Forge 5."
+  },
+  "sts2_regent:BundleOfJoy": {
+    "NAME": "Bundle of Joy",
+    "DESCRIPTION": "Add 3 random Colorless cards into your hand.",
+    "UPGRADE_DESCRIPTION": "Add 4 random Colorless cards into your hand."
+  },
+  "sts2_regent:CrushUnder": {
+    "NAME": "Crush Under",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. ALL enemies lose 1 Strength this turn.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage to ALL enemies. ALL enemies lose 2 Strength this turn."
+  },
+  "sts2_regent:DyingStar": {
+    "NAME": "Dying Star",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. ALL enemies lose 9 Strength this turn.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage to ALL enemies. ALL enemies lose 11 Strength this turn."
+  },
+  "sts2_regent:Glitterstream": {
+    "NAME": "Glitterstream",
+    "DESCRIPTION": "Gain !B! Block. NL Gain 5 Block next turn.",
+    "UPGRADE_DESCRIPTION": "Gain !B! Block. NL Gain 7 Block next turn."
+  },
+  "sts2_regent:Hegemony": {
+    "NAME": "Hegemony",
+    "DESCRIPTION": "Deal !D! damage. NL Gain [W] [W] next turn.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Gain [W] [W] [W] next turn."
+  },
+  "sts2_regent:RefineBlade": {
+    "NAME": "Refine Blade",
+    "DESCRIPTION": "Forge 9. NL Gain [W] next turn.",
+    "UPGRADE_DESCRIPTION": "Forge 13. NL Gain [W] next turn."
+  },
+  "sts2_regent:Convergence": {
+    "NAME": "Convergence",
+    "DESCRIPTION": "Retain your hand this turn. NL Next turn, NL Gain [W] and 1 Star.",
+    "UPGRADE_DESCRIPTION": "Retain your hand this turn. NL Next turn, NL Gain [W] and 2 Stars. NL Draw 1 card."
+  },
+  "sts2_regent:Glow": {
+    "NAME": "Glow",
+    "DESCRIPTION": "Gain 1 Star. NL Draw 2 cards.",
+    "UPGRADE_DESCRIPTION": "Gain 2 Stars. NL Draw 2 cards."
+  },
+  "sts2_regent:GuidingStar": {
+    "NAME": "Guiding Star",
+    "DESCRIPTION": "Deal !D! damage. NL Draw 2 cards next turn.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Draw 3 cards next turn."
+  },
+  "sts2_regent:Supermassive": {
+    "NAME": "Supermassive",
+    "DESCRIPTION": "Deal !D! damage. NL Deals 3 additional damage for each card you created this combat.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Deals 4 additional damage for each card you created this combat."
+  },
+  "sts2_regent:SovereignBlade": {
+    "NAME": "Sovereign Blade",
+    "DESCRIPTION": "Deal !D! damage."
+  },
+  "sts2_regent:BeatIntoShape": {
+    "NAME": "Beat into Shape",
+    "DESCRIPTION": "Deal !D! damage. NL Forge 5. NL Forges an additional 5 for every other time you've hit the enemy this turn.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Forge 7. NL Forges an additional 7 for every other time you've hit the enemy this turn."
+  },
+  "sts2_regent:CrescentSpear": {
+    "NAME": "Crescent Spear",
+    "DESCRIPTION": "Deal !D! damage. NL Deals 2 additional damage for each card you have with a Star cost.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Deals 3 additional damage for each card you have with a Star cost."
+  },
+  "sts2_regent:HeavenlyDrill": {
+    "NAME": "Heavenly Drill",
+    "DESCRIPTION": "Deal !D! damage X times. NL If X is 4 or higher, double X."
+  },
+  "sts2_regent:KinglyKick": {
+    "NAME": "Kingly Kick",
+    "DESCRIPTION": "Deal !D! damage. NL Whenever you draw this card, it costs 1 less."
+  },
+  "sts2_regent:KinglyPunch": {
+    "NAME": "Kingly Punch",
+    "DESCRIPTION": "Deal !D! damage. NL Whenever you draw this card, it gains 4 damage for the rest of this combat.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Whenever you draw this card, it gains 6 damage for the rest of this combat."
+  },
+  "sts2_regent:KnockoutBlow": {
+    "NAME": "Knockout Blow",
+    "DESCRIPTION": "Deal !D! damage. NL If this kills an enemy, gain 5 Stars."
+  },
+  "sts2_regent:MakeItSo": {
+    "NAME": "Make It So",
+    "DESCRIPTION": "Deal !D! damage. NL Every 3 Skills you play in a turn, put this card into your hand."
+  },
+  "sts2_regent:Patter": {
+    "NAME": "Patter",
+    "DESCRIPTION": "Gain !B! Block. NL Gain 2 Vigor.",
+    "UPGRADE_DESCRIPTION": "Gain !B! Block. NL Gain 3 Vigor."
+  },
+  "sts2_regent:Terraforming": {
+    "NAME": "Terraforming",
+    "DESCRIPTION": "Gain !M! Vigor."
+  },
+  "sts2_regent:CollisionCourse": {
+    "NAME": "Collision Course",
+    "DESCRIPTION": "Deal !D! damage. NL Add a Debris into your hand."
+  },
+  "sts2_regent:Arsenal": {
+    "NAME": "Arsenal",
+    "DESCRIPTION": "Whenever you create a card, gain 1 Strength."
+  },
+  "sts2_regent:BlackHole": {
+    "NAME": "Black Hole",
+    "DESCRIPTION": "Whenever you spend or gain Stars, deal !M! damage to ALL enemies."
+  },
+  "sts2_regent:ChildOfTheStars": {
+    "NAME": "Child of the Stars",
+    "DESCRIPTION": "Whenever you spend Stars, gain !M! Block for each Star spent."
+  },
+  "sts2_regent:Furnace": {
+    "NAME": "Furnace",
+    "DESCRIPTION": "At the start of your turn, Forge 5.",
+    "UPGRADE_DESCRIPTION": "At the start of your turn, Forge 7."
+  },
+  "sts2_regent:Genesis": {
+    "NAME": "Genesis",
+    "DESCRIPTION": "At the start of your turn, gain !M! Stars."
+  },
+  "sts2_regent:MonarchsGaze": {
+    "NAME": "Monarch's Gaze",
+    "DESCRIPTION": "Whenever you attack an enemy, it loses 1 Strength this turn."
+  },
+  "sts2_regent:NeutronAegis": {
+    "NAME": "Neutron Aegis",
+    "DESCRIPTION": "Gain !M! Plating."
+  },
+  "sts2_regent:Orbit": {
+    "NAME": "Orbit",
+    "DESCRIPTION": "Whenever you spend [W] [W] [W] [W] , NL gain [W]."
+  },
+  "sts2_regent:PaleBlueDot": {
+    "NAME": "Pale Blue Dot",
+    "DESCRIPTION": "If you play 5 or more cards in a turn, draw 1 card at the start of your next turn.",
+    "UPGRADE_DESCRIPTION": "If you play 5 or more cards in a turn, draw 2 cards at the start of your next turn."
+  },
+  "sts2_regent:Parry": {
+    "NAME": "Parry",
+    "DESCRIPTION": "Your Sovereign Blade NL now grants you !M! Block."
+  },
+  "sts2_regent:PillarOfCreation": {
+    "NAME": "Pillar of Creation",
+    "DESCRIPTION": "Whenever you create a card, gain !M! Block."
+  },
+  "sts2_regent:Reflect": {
+    "NAME": "Reflect",
+    "DESCRIPTION": "Gain !B! Block. NL This turn, reflect the attack damage you Block back at the attacker."
+  },
+  "sts2_regent:Royalties": {
+    "NAME": "Royalties",
+    "DESCRIPTION": "At the end of combat, gain 30 gold.",
+    "UPGRADE_DESCRIPTION": "At the end of combat, gain 40 gold."
+  },
+  "sts2_regent:SeekingEdge": {
+    "NAME": "Seeking Edge",
+    "DESCRIPTION": "Forge 7. NL Your Sovereign Blade now deals damage to ALL enemies.",
+    "UPGRADE_DESCRIPTION": "Forge 11. NL Your Sovereign Blade now deals damage to ALL enemies."
+  },
+  "sts2_regent:SpectrumShift": {
+    "NAME": "Spectrum Shift",
+    "DESCRIPTION": "At the start of your turn, add 1 random Colorless card into your hand."
+  },
+  "sts2_regent:SwordSage": {
+    "NAME": "Sword Sage",
+    "DESCRIPTION": "Your Sovereign Blade gains Replay 1."
+  },
+  "sts2_regent:TheSealedThrone": {
+    "NAME": "The Sealed Throne",
+    "DESCRIPTION": "Whenever you play a card, gain Stars."
+  },
+  "sts2_regent:Tyranny": {
+    "NAME": "Tyranny",
+    "DESCRIPTION": "At the start of your turn, draw 1 card and Exhaust 1 card from your hand."
+  },
+  "sts2_regent:VoidForm": {
+    "NAME": "Void Form",
+    "DESCRIPTION": "End your turn. NL You may play the first 2 cards each turn for free.",
+    "UPGRADE_DESCRIPTION": "End your turn. NL You may play the first 3 cards each turn for free."
+  },
+  "sts2_regent:Bombardment": {
+    "NAME": "Bombardment",
+    "DESCRIPTION": "Deal !D! damage. NL At the start of your turn, if this card is in your Exhaust pile, play it. NL Exhaust."
+  },
+  "sts2_regent:Monologue": {
+    "NAME": "Monologue",
+    "DESCRIPTION": "Whenever you play a card this turn, gain 1 Strength this turn.",
+    "UPGRADE_DESCRIPTION": "Whenever you play a card this turn, gain 1 Strength this turn. NL Retain."
+  },
+  "sts2_regent:Begone": {
+    "NAME": "Begone",
+    "DESCRIPTION": "Deal !D! damage. NL Choose a card in your hand and transform it into Minion Dive Bomb.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Choose a card in your hand and transform it into NL an upgraded Minion Dive Bomb."
+  },
+  "sts2_regent:Charge": {
+    "NAME": "Charge",
+    "DESCRIPTION": "Choose 2 cards in your draw pile and transform them into NL Minion Strike.",
+    "UPGRADE_DESCRIPTION": "Choose 2 cards in your draw pile and transform them into NL an upgraded Minion Strike."
+  },
+  "sts2_regent:Guards": {
+    "NAME": "Guards",
+    "DESCRIPTION": "Transform any number of cards in your hand into Minion Sacrifice.",
+    "UPGRADE_DESCRIPTION": "Transform any number of cards in your hand into NL an upgraded Minion Sacrifice."
+  },
+  "sts2_regent:CosmicIndifference": {
+    "NAME": "Cosmic Indifference",
+    "DESCRIPTION": "Gain !B! Block. NL Put a card from your discard pile on top of your draw pile."
+  },
+  "sts2_regent:CrashLanding": {
+    "NAME": "Crash Landing",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. NL Fill your hand with Debris."
+  },
+  "sts2_regent:DecisionsDecisions": {
+    "NAME": "Decisions, Decisions",
+    "DESCRIPTION": "Draw 3 cards. NL Choose a Skill in your hand and play it 3 times.",
+    "UPGRADE_DESCRIPTION": "Draw 5 cards. NL Choose a Skill in your hand and play it 3 times."
+  },
+  "sts2_regent:ForegoneConclusion": {
+    "NAME": "Foregone Conclusion",
+    "DESCRIPTION": "Next turn, choose 2 cards from your draw pile and put them into your hand.",
+    "UPGRADE_DESCRIPTION": "Next turn, choose 3 cards from your draw pile and put them into your hand."
+  },
+  "sts2_regent:Glimmer": {
+    "NAME": "Glimmer",
+    "DESCRIPTION": "Draw 3 cards. NL Put 1 card from your hand on top of your draw pile.",
+    "UPGRADE_DESCRIPTION": "Draw 4 cards. NL Put 1 card from your hand on top of your draw pile."
+  },
+  "sts2_regent:HeirloomHammer": {
+    "NAME": "Heirloom Hammer",
+    "DESCRIPTION": "Deal !D! damage. NL Choose a Colorless card in your hand. Add a copy of this card into your hand."
+  },
+  "sts2_regent:PhotonCut": {
+    "NAME": "Photon Cut",
+    "DESCRIPTION": "Deal !D! damage. NL Draw 1 card. NL Put a card from your hand on top of your draw pile.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Draw 2 cards. NL Put a card from your hand on top of your draw pile."
+  },
+  "sts2_regent:Quasar": {
+    "NAME": "Quasar",
+    "DESCRIPTION": "Choose 1 of 3 random Colorless cards to add into your hand.",
+    "UPGRADE_DESCRIPTION": "Choose 1 of 3 random upgraded Colorless cards to add into your hand."
+  },
+  "sts2_regent:Debris": {
+    "NAME": "Debris",
+    "DESCRIPTION": ""
+  },
+  "sts2_regent:MinionStrike": {
+    "NAME": "Minion Strike",
+    "DESCRIPTION": "Deal !D! damage. NL Draw 1 card."
+  },
+  "sts2_regent:MinionDiveBomb": {
+    "NAME": "Minion Dive Bomb",
+    "DESCRIPTION": "Deal !D! damage."
+  },
+  "sts2_regent:MinionSacrifice": {
+    "NAME": "Minion Sacrifice",
+    "DESCRIPTION": "Gain !B! Block."
+  },
+  "sts2_regent:HiddenCache": {
+    "NAME": "Hidden Cache",
+    "DESCRIPTION": "Gain 1 Star. NL Gain 3 Stars next turn.",
+    "UPGRADE_DESCRIPTION": "Gain 1 Star. NL Gain 4 Stars next turn."
+  },
+  "sts2_regent:IAmInvincible": {
+    "NAME": "I Am Invincible",
+    "DESCRIPTION": "Gain !B! Block. NL At the end of your turn, if this card is on top of your draw pile, play it.",
+    "UPGRADE_DESCRIPTION": "Gain !B! Block. NL At the end of your turn, if this card is on top of your draw pile, play it."
+  }
+}

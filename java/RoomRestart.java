@@ -42,6 +42,10 @@ public final class RoomRestart {
 
     // POST_NEOW replaces the normal autosave once a blessing is taken.
     public static void capture(String json, SaveFile save) {
+        if (!ModSelection.restartEnabled(CardCrawlGame.saveSlotPref)) {
+            entryJson=null;
+            return;
+        }
         if (NeowRoom.class.getName().equals(save.current_room) && save.chose_neow_reward) return;
         // Keep immutable JSON only. Loading mutates the lists inside SaveFile.
         entryJson=null;
@@ -57,11 +61,17 @@ public final class RoomRestart {
         messageTime=0;
     }
 
+    // Both ordinary map nodes and question marks can produce these fights.
+    private static boolean normalOrElite(AbstractRoom room) {
+        return room.getClass()==MonsterRoom.class || room.getClass()==MonsterRoomElite.class;
+    }
+
     private static boolean visible() {
         if (CardCrawlGame.mode!=CardCrawlGame.GameMode.GAMEPLAY || CardCrawlGame.loadingSave
                 || AbstractDungeon.screen!=AbstractDungeon.CurrentScreen.SETTINGS
                 || !AbstractDungeon.isScreenUp || AbstractDungeon.loading_post_combat
-                || AbstractDungeon.isFadingOut || AbstractDungeon.isFadingIn) return false;
+                || AbstractDungeon.isFadingOut || AbstractDungeon.isFadingIn
+                || !ModSelection.restartEnabled(CardCrawlGame.saveSlotPref)) return false;
         var settings=AbstractDungeon.settingsScreen;
         var player=AbstractDungeon.player;
         var node=AbstractDungeon.currMapNode;
@@ -71,9 +81,8 @@ public final class RoomRestart {
         var room=node.room;
         if (room instanceof EventRoom || room instanceof TreasureRoomBoss || room instanceof NeowRoom
                 || room instanceof ShopRoom || room instanceof RestRoom || room instanceof TreasureRoom) return true;
-        return (room.getClass()==MonsterRoom.class || room.getClass()==MonsterRoomElite.class
-                || room.getClass()==MonsterRoomBoss.class) && !room.combatEvent && !room.isBattleOver
-                && room.phase==AbstractRoom.RoomPhase.COMBAT;
+        return (normalOrElite(room) || (room.getClass()==MonsterRoomBoss.class && !room.combatEvent))
+                && !room.isBattleOver && room.phase==AbstractRoom.RoomPhase.COMBAT;
     }
 
     private static Hitbox control() {
@@ -162,7 +171,7 @@ public final class RoomRestart {
                 var unlocks=SaveHelper.getPrefs("STSUnlocks");
                 var player=SaveHelper.getPrefs("STSPlayer");
                 for (String id:new String[]{"The Silent","Defect","Watcher"}) unlocks.putInteger(id,2);
-                for (PlayerClass c:PlayerClass.values()) {
+                for (PlayerClass c:new PlayerClass[]{PlayerClass.IRONCLAD,PlayerClass.THE_SILENT,PlayerClass.DEFECT,PlayerClass.WATCHER}) {
                     progress.putInteger(c+"UnlockLevel",5);
                     player.putBoolean(c.name()+"_WIN",true);
                     for (int level=0;level<5;level++)
@@ -190,7 +199,7 @@ public final class RoomRestart {
         // The game writes ENTER_ROOM before rolling a question mark's actual room.
         boolean rolledEvent=save!=null && EventRoom.class.getName().equals(save.current_room)
                 && (node.room instanceof ShopRoom || node.room instanceof TreasureRoom
-                    || node.room.getClass()==MonsterRoom.class);
+                    || (node.room.combatEvent && normalOrElite(node.room)));
         if (save==null || save.post_combat || Settings.seed==null || save.seed!=Settings.seed.longValue()
                 || save.floor_num!=AbstractDungeon.floorNum || save.act_num!=AbstractDungeon.actNum
                 || save.level_name==null || !save.level_name.equals(AbstractDungeon.id)

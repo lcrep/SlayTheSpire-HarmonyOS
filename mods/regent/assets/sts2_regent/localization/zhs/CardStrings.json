@@ -1,0 +1,410 @@
+{
+  "sts2_regent:StrikeRegent": {
+    "NAME": "打击",
+    "DESCRIPTION": "造成!D!点伤害。"
+  },
+  "sts2_regent:DefendRegent": {
+    "NAME": "防御",
+    "DESCRIPTION": "获得!B!点 格挡 。"
+  },
+  "sts2_regent:FallingStar": {
+    "NAME": "陨星",
+    "DESCRIPTION": "造成!D!点伤害。 NL 给予1层 虚弱 。 NL 给予1层 易伤 。"
+  },
+  "sts2_regent:Venerate": {
+    "NAME": "崇拜",
+    "DESCRIPTION": "获得 [S] [S] 。",
+    "UPGRADE_DESCRIPTION": "获得 [S] [S] [S] 。"
+  },
+  "sts2_regent:Alignment": {
+    "NAME": "星位序列",
+    "DESCRIPTION": "获得 [W] [W] 。",
+    "UPGRADE_DESCRIPTION": "获得 [W] [W] [W] 。"
+  },
+  "sts2_regent:AstralPulse": {
+    "NAME": "星界脉冲",
+    "DESCRIPTION": "对所有敌人造成!D!点伤害2次。"
+  },
+  "sts2_regent:Bulwark": {
+    "NAME": "铸墙",
+    "DESCRIPTION": "获得!B!点 格挡 。 NL 铸造 10。",
+    "UPGRADE_DESCRIPTION": "获得!B!点 格挡 。 NL 铸造 13。"
+  },
+  "sts2_regent:CelestialMight": {
+    "NAME": "天穹之力",
+    "DESCRIPTION": "造成!D!点伤害3次。",
+    "UPGRADE_DESCRIPTION": "造成!D!点伤害4次。"
+  },
+  "sts2_regent:CloakOfStars": {
+    "NAME": "群星斗篷",
+    "DESCRIPTION": "获得!B!点 格挡 。"
+  },
+  "sts2_regent:Comet": {
+    "NAME": "彗星",
+    "DESCRIPTION": "造成!D!点伤害。 NL 给予3层 虚弱 。 NL 给予3层 易伤 。"
+  },
+  "sts2_regent:Conqueror": {
+    "NAME": "征服者",
+    "DESCRIPTION": "铸造 4。 NL 君王之剑 在本回合对敌人造成双倍伤害。",
+    "UPGRADE_DESCRIPTION": "铸造 6。 NL 君王之剑 在本回合对敌人造成双倍伤害。"
+  },
+  "sts2_regent:Devastate": {
+    "NAME": "葬送",
+    "DESCRIPTION": "造成!D!点伤害。"
+  },
+  "sts2_regent:GammaBlast": {
+    "NAME": "伽马爆破",
+    "DESCRIPTION": "造成!D!点伤害。 NL 给予2层 虚弱 。 NL 给予2层 易伤 。"
+  },
+  "sts2_regent:GatherLight": {
+    "NAME": "收集光辉",
+    "DESCRIPTION": "获得!B!点 格挡 。 NL 获得 [S] 。"
+  },
+  "sts2_regent:KnowThyPlace": {
+    "NAME": "何人僭越",
+    "DESCRIPTION": "给予1层 虚弱 。 NL 给予1层 易伤 。"
+  },
+  "sts2_regent:LunarBlast": {
+    "NAME": "月面射击",
+    "DESCRIPTION": "本回合中每打出过一张技能牌，此牌额外造成!D!点伤害一次。"
+  },
+  "sts2_regent:ManifestAuthority": {
+    "NAME": "君权自授",
+    "DESCRIPTION": "获得!B!点 格挡 。 NL 将一张随机无色牌加入你的手牌。",
+    "UPGRADE_DESCRIPTION": "获得!B!点 格挡 。 NL 将一张随机升级过的无色牌加入你的手牌。"
+  },
+  "sts2_regent:MeteorShower": {
+    "NAME": "流星雨",
+    "DESCRIPTION": "对所有敌人造成!D!点伤害。 NL 给予所有敌人2层 虚弱 和 易伤 。"
+  },
+  "sts2_regent:ParticleWall": {
+    "NAME": "粒子墙",
+    "DESCRIPTION": "获得!B!点 格挡 。 NL 将此牌返回你的手牌。"
+  },
+  "sts2_regent:Prophesize": {
+    "NAME": "预言",
+    "DESCRIPTION": "抽6张牌。",
+    "UPGRADE_DESCRIPTION": "抽9张牌。"
+  },
+  "sts2_regent:Radiate": {
+    "NAME": "辐射",
+    "DESCRIPTION": "你在本回合每获得 [S] ，此牌就对所有敌人造成!D!点伤害一次。"
+  },
+  "sts2_regent:Resonance": {
+    "NAME": "共鸣",
+    "DESCRIPTION": "获得1点 力量 。所有敌人失去1点 力量 。",
+    "UPGRADE_DESCRIPTION": "获得2点 力量 。所有敌人失去1点 力量 。"
+  },
+  "sts2_regent:RoyalGamble": {
+    "NAME": "胜券在王",
+    "DESCRIPTION": "获得 [S] [S] [S] [S] [S] [S] [S] [S] [S] 。"
+  },
+  "sts2_regent:SevenStars": {
+    "NAME": "七星",
+    "DESCRIPTION": "对所有敌人造成!D!点伤害7次。"
+  },
+  "sts2_regent:ShiningStrike": {
+    "NAME": "明耀打击",
+    "DESCRIPTION": "造成!D!点伤害。 NL 获得 [S] [S] 。 NL 将这张牌放置于你的抽牌堆顶部。"
+  },
+  "sts2_regent:SolarStrike": {
+    "NAME": "太阳打击",
+    "DESCRIPTION": "造成!D!点伤害。 NL 获得 [S] 。",
+    "UPGRADE_DESCRIPTION": "造成!D!点伤害。 NL 获得 [S] [S] 。"
+  },
+  "sts2_regent:SpoilsOfBattle": {
+    "NAME": "战利品",
+    "DESCRIPTION": "铸造 6。 NL 抽2张牌。",
+    "UPGRADE_DESCRIPTION": "铸造 9。 NL 抽2张牌。"
+  },
+  "sts2_regent:Stardust": {
+    "NAME": "星尘",
+    "DESCRIPTION": "随机对敌人造成!D!点伤害X次。"
+  },
+  "sts2_regent:SummonForth": {
+    "NAME": "征召上前",
+    "DESCRIPTION": "不论何处，将 君王之剑 放入你的手牌。 NL 铸造 8。",
+    "UPGRADE_DESCRIPTION": "不论何处，将 君王之剑 放入你的手牌。 NL 铸造 11。"
+  },
+  "sts2_regent:TheSmith": {
+    "NAME": "铸剑者",
+    "DESCRIPTION": "铸造 30。",
+    "UPGRADE_DESCRIPTION": "铸造 40。"
+  },
+  "sts2_regent:WroughtInWar": {
+    "NAME": "战火铸就",
+    "DESCRIPTION": "造成!D!点伤害。 NL 铸造 7。",
+    "UPGRADE_DESCRIPTION": "造成!D!点伤害。 NL 铸造 9。"
+  },
+  "sts2_regent:BigBang": {
+    "NAME": "大爆炸",
+    "DESCRIPTION": "抽1张牌。 NL 获得 [W] 。 NL 获得 [S] 。 NL 铸造 5。"
+  },
+  "sts2_regent:BundleOfJoy": {
+    "NAME": "新生之喜",
+    "DESCRIPTION": "将3张随机无色牌添加到你的手牌。",
+    "UPGRADE_DESCRIPTION": "将4张随机无色牌添加到你的手牌。"
+  },
+  "sts2_regent:CrushUnder": {
+    "NAME": "下砸",
+    "DESCRIPTION": "对所有敌人造成!D!点伤害。所有敌人在本回合失去1点 力量 。",
+    "UPGRADE_DESCRIPTION": "对所有敌人造成!D!点伤害。所有敌人在本回合失去2点 力量 。"
+  },
+  "sts2_regent:DyingStar": {
+    "NAME": "星灭",
+    "DESCRIPTION": "对所有敌人造成!D!点伤害。所有敌人在本回合中失去9点 力量 。",
+    "UPGRADE_DESCRIPTION": "对所有敌人造成!D!点伤害。所有敌人在本回合中失去11点 力量 。"
+  },
+  "sts2_regent:Glitterstream": {
+    "NAME": "流光溢彩",
+    "DESCRIPTION": "获得!B!点 格挡 。 NL 在下一回合获得5点 格挡 。",
+    "UPGRADE_DESCRIPTION": "获得!B!点 格挡 。 NL 在下一回合获得7点 格挡 。"
+  },
+  "sts2_regent:Hegemony": {
+    "NAME": "霸权",
+    "DESCRIPTION": "造成!D!点伤害。 NL 在下个回合获得 [W] [W] 。",
+    "UPGRADE_DESCRIPTION": "造成!D!点伤害。 NL 在下个回合获得 [W] [W] [W] 。"
+  },
+  "sts2_regent:RefineBlade": {
+    "NAME": "淬炼刀刃",
+    "DESCRIPTION": "铸造 9。 NL 在下个回合获得 [W] 。",
+    "UPGRADE_DESCRIPTION": "铸造 13。 NL 在下个回合获得 [W] 。"
+  },
+  "sts2_regent:Convergence": {
+    "NAME": "汇流",
+    "DESCRIPTION": "在本回合保留你的手牌。 NL 在下个回合， NL 获得 [W] 与 [S] 。",
+    "UPGRADE_DESCRIPTION": "在本回合保留你的手牌。 NL 在下个回合， NL 获得 [W] 与 [S] [S] 。 NL 并抽 1 张牌。"
+  },
+  "sts2_regent:Glow": {
+    "NAME": "辉光",
+    "DESCRIPTION": "获得 [S] 。 NL 抽2张牌。",
+    "UPGRADE_DESCRIPTION": "获得 [S] [S] 。 NL 抽2张牌。"
+  },
+  "sts2_regent:GuidingStar": {
+    "NAME": "引导之星",
+    "DESCRIPTION": "造成!D!点伤害。 NL 在下个回合抽2张牌。",
+    "UPGRADE_DESCRIPTION": "造成!D!点伤害。 NL 在下个回合抽3张牌。"
+  },
+  "sts2_regent:Supermassive": {
+    "NAME": "超质量体",
+    "DESCRIPTION": "造成!D!点伤害。 NL 你在本场战斗中每生成过一张牌，这张牌就额外造成3点伤害。",
+    "UPGRADE_DESCRIPTION": "造成!D!点伤害。 NL 你在本场战斗中每生成过一张牌，这张牌就额外造成4点伤害。"
+  },
+  "sts2_regent:SovereignBlade": {
+    "NAME": "君王之剑",
+    "DESCRIPTION": "造成!D!点伤害。"
+  },
+  "sts2_regent:BeatIntoShape": {
+    "NAME": "锻打成型",
+    "DESCRIPTION": "造成!D!点伤害。 NL 铸造 5。 NL 本回合内，你此前每击中过该敌人一次，这张牌就额外 铸造 5点。",
+    "UPGRADE_DESCRIPTION": "造成!D!点伤害。 NL 铸造 7。 NL 本回合内，你此前每击中过该敌人一次，这张牌就额外 铸造 7点。"
+  },
+  "sts2_regent:CrescentSpear": {
+    "NAME": "新月长矛",
+    "DESCRIPTION": "造成!D!点伤害。 NL 你每有一张拥有 辉星 耗能的卡牌，这张牌就额外造成2点伤害。",
+    "UPGRADE_DESCRIPTION": "造成!D!点伤害。 NL 你每有一张拥有 辉星 耗能的卡牌，这张牌就额外造成3点伤害。"
+  },
+  "sts2_regent:HeavenlyDrill": {
+    "NAME": "天际钻头",
+    "DESCRIPTION": "造成!D!点伤害X次。 NL 如果X的最终数值为4或以上，则将X的数值翻倍。"
+  },
+  "sts2_regent:KinglyKick": {
+    "NAME": "王者之踢",
+    "DESCRIPTION": "造成!D!点伤害。 NL 每当你抽到这张牌时，这张牌的耗能减少1。"
+  },
+  "sts2_regent:KinglyPunch": {
+    "NAME": "王者之拳",
+    "DESCRIPTION": "造成!D!点伤害。 NL 每当你抽到这张牌时，在这场战斗中其伤害增加4。",
+    "UPGRADE_DESCRIPTION": "造成!D!点伤害。 NL 每当你抽到这张牌时，在这场战斗中其伤害增加6。"
+  },
+  "sts2_regent:KnockoutBlow": {
+    "NAME": "决胜一击",
+    "DESCRIPTION": "造成!D!点伤害。 NL 如果此牌击杀了敌人，获得 [S] [S] [S] [S] [S] 。"
+  },
+  "sts2_regent:MakeItSo": {
+    "NAME": "如此甚好",
+    "DESCRIPTION": "造成!D!点伤害。 NL 你每在一回合内打出3张技能牌，就将这张牌放入你的手牌。"
+  },
+  "sts2_regent:Patter": {
+    "NAME": "星星点点",
+    "DESCRIPTION": "获得!B!点 格挡 。 NL 获得2点活力。",
+    "UPGRADE_DESCRIPTION": "获得!B!点 格挡 。 NL 获得3点活力。"
+  },
+  "sts2_regent:Terraforming": {
+    "NAME": "地形改造",
+    "DESCRIPTION": "获得!M!点活力。"
+  },
+  "sts2_regent:CollisionCourse": {
+    "NAME": "碰撞轨迹",
+    "DESCRIPTION": "造成!D!点伤害。 NL 将一张碎屑添加到你的手牌。"
+  },
+  "sts2_regent:Arsenal": {
+    "NAME": "武器库",
+    "DESCRIPTION": "每当你生成一张牌，就获得1点 力量 。"
+  },
+  "sts2_regent:BlackHole": {
+    "NAME": "黑洞",
+    "DESCRIPTION": "每当你花费或获得 [S] 时，对所有敌人造成!M!点伤害。"
+  },
+  "sts2_regent:ChildOfTheStars": {
+    "NAME": "群星之子",
+    "DESCRIPTION": "每当你花费 [S] 时，每花费 [S] ，获得!M!点 格挡 。"
+  },
+  "sts2_regent:Furnace": {
+    "NAME": "熔炉",
+    "DESCRIPTION": "在你的回合开始时， 铸造 5。",
+    "UPGRADE_DESCRIPTION": "在你的回合开始时， 铸造 7。"
+  },
+  "sts2_regent:Genesis": {
+    "NAME": "创世纪",
+    "DESCRIPTION": "在你的回合开始时，获得 [S] [S] 。",
+    "UPGRADE_DESCRIPTION": "在你的回合开始时，获得 [S] [S] [S] 。"
+  },
+  "sts2_regent:MonarchsGaze": {
+    "NAME": "王之凝视",
+    "DESCRIPTION": "每当你攻击敌人的时候，这名敌人在本回合失去1点 力量 。"
+  },
+  "sts2_regent:NeutronAegis": {
+    "NAME": "中子护盾",
+    "DESCRIPTION": "获得!M!层 覆甲 。"
+  },
+  "sts2_regent:Orbit": {
+    "NAME": "环绕轨道",
+    "DESCRIPTION": "你每花费 [W] [W] [W] [W] ， NL 就获得 [W] 。"
+  },
+  "sts2_regent:PaleBlueDot": {
+    "NAME": "暗淡蓝点",
+    "DESCRIPTION": "如果你在一回合内打出了大于等于5张牌，在下个回合开始时抽1张牌。",
+    "UPGRADE_DESCRIPTION": "如果你在一回合内打出了大于等于5张牌，在下个回合开始时抽2张牌。"
+  },
+  "sts2_regent:Parry": {
+    "NAME": "招架",
+    "DESCRIPTION": "君王之剑 NL 现在能让你获得!M!点 格挡 。"
+  },
+  "sts2_regent:PillarOfCreation": {
+    "NAME": "创世之柱",
+    "DESCRIPTION": "你每次生成卡牌时，获得!M!点 格挡 。"
+  },
+  "sts2_regent:Reflect": {
+    "NAME": "倒映",
+    "DESCRIPTION": "获得!B!点 格挡 。 NL 在本回合将你 格挡 掉的攻击伤害反弹给攻击者。"
+  },
+  "sts2_regent:Royalties": {
+    "NAME": "王国资产",
+    "DESCRIPTION": "在战斗结束时，获得30金币。",
+    "UPGRADE_DESCRIPTION": "在战斗结束时，获得40金币。"
+  },
+  "sts2_regent:SeekingEdge": {
+    "NAME": "追踪之刃",
+    "DESCRIPTION": "铸造 7。 NL 君王之剑 现在会对所有敌人造成伤害。",
+    "UPGRADE_DESCRIPTION": "铸造 11。 NL 君王之剑 现在会对所有敌人造成伤害。"
+  },
+  "sts2_regent:SpectrumShift": {
+    "NAME": "光谱偏移",
+    "DESCRIPTION": "在你的回合开始时，将1张随机无色牌添加到你的手牌中。"
+  },
+  "sts2_regent:SwordSage": {
+    "NAME": "剑圣",
+    "DESCRIPTION": "君王之剑 获得重放1。"
+  },
+  "sts2_regent:TheSealedThrone": {
+    "NAME": "封印王座",
+    "DESCRIPTION": "你每打出一张牌，获得 [S] 。"
+  },
+  "sts2_regent:Tyranny": {
+    "NAME": "暴政",
+    "DESCRIPTION": "在你的回合开始时，抽一张牌，并从你的手牌中消耗1张牌。"
+  },
+  "sts2_regent:VoidForm": {
+    "NAME": "虚空形态",
+    "DESCRIPTION": "结束你的回合。 NL 你可以免费打出每回合的前2张牌。",
+    "UPGRADE_DESCRIPTION": "结束你的回合。 NL 你可以免费打出每回合的前3张牌。"
+  },
+  "sts2_regent:Bombardment": {
+    "NAME": "轰击",
+    "DESCRIPTION": "造成!D!点伤害。 NL 你的回合开始时，如果这张牌在你的消耗牌堆中，则将其打出。 NL 消耗 。"
+  },
+  "sts2_regent:Monologue": {
+    "NAME": "独白",
+    "DESCRIPTION": "每当你在本回合打出卡牌时，在本回合获得1点 力量 。",
+    "UPGRADE_DESCRIPTION": "每当你在本回合打出卡牌时，在本回合获得1点 力量 。 保留 。"
+  },
+  "sts2_regent:Begone": {
+    "NAME": "下去！",
+    "DESCRIPTION": "造成!D!点伤害。 NL 选择你手牌中的一张牌，将其变化为 仆从 俯冲。",
+    "UPGRADE_DESCRIPTION": "造成!D!点伤害。 NL 选择你手牌中的一张牌，将其变化为 NL 仆从 俯冲 [#7fff00]+[]。"
+  },
+  "sts2_regent:Charge": {
+    "NAME": "冲锋！！",
+    "DESCRIPTION": "选择你抽牌堆中的2张牌，将其变化为 NL 仆从 打击。",
+    "UPGRADE_DESCRIPTION": "选择你抽牌堆中的2张牌，将其变化为 NL 仆从 打击 [#7fff00]+[]。"
+  },
+  "sts2_regent:Guards": {
+    "NAME": "护驾！！！",
+    "DESCRIPTION": "将你手牌中的任意张牌变化为 仆从 捐躯。",
+    "UPGRADE_DESCRIPTION": "将你手牌中的任意张牌变化为 NL 仆从 捐躯 [#7fff00]+[]。"
+  },
+  "sts2_regent:CosmicIndifference": {
+    "NAME": "宇宙冷漠",
+    "DESCRIPTION": "获得!B!点 格挡 。 NL 将弃牌堆中的一张牌放到你的抽牌堆的顶部。"
+  },
+  "sts2_regent:CrashLanding": {
+    "NAME": "迫降",
+    "DESCRIPTION": "对所有敌人造成!D!点伤害。 NL 用碎屑填满你的手牌。"
+  },
+  "sts2_regent:DecisionsDecisions": {
+    "NAME": "抉择，抉择",
+    "DESCRIPTION": "抽3张牌。 NL 选择你手牌中的一张技能牌，并将其打出3次。",
+    "UPGRADE_DESCRIPTION": "抽5张牌。 NL 选择你手牌中的一张技能牌，并将其打出3次。"
+  },
+  "sts2_regent:ForegoneConclusion": {
+    "NAME": "既定事项",
+    "DESCRIPTION": "在下个回合，从你的抽牌堆中选择2张牌放入你的手牌。",
+    "UPGRADE_DESCRIPTION": "在下个回合，从你的抽牌堆中选择3张牌放入你的手牌。"
+  },
+  "sts2_regent:Glimmer": {
+    "NAME": "微光",
+    "DESCRIPTION": "抽3张牌。 NL 将你手牌中的1张牌放到抽牌堆顶部。",
+    "UPGRADE_DESCRIPTION": "抽4张牌。 NL 将你手牌中的1张牌放到抽牌堆顶部。"
+  },
+  "sts2_regent:HeirloomHammer": {
+    "NAME": "传承之锤",
+    "DESCRIPTION": "造成!D!点伤害。 NL 选择你手牌中的一张无色牌。将这张牌的一张复制品放入你的手牌。"
+  },
+  "sts2_regent:PhotonCut": {
+    "NAME": "光子切割",
+    "DESCRIPTION": "造成!D!点伤害。 NL 抽1张牌。 NL 将手牌中的一张牌放到抽牌堆顶部。",
+    "UPGRADE_DESCRIPTION": "造成!D!点伤害。 NL 抽2张牌。 NL 将手牌中的一张牌放到抽牌堆顶部。"
+  },
+  "sts2_regent:Quasar": {
+    "NAME": "类星体",
+    "DESCRIPTION": "从3张随机无色牌中选择1张加入你的手牌。",
+    "UPGRADE_DESCRIPTION": "从3张随机升级过的无色牌中选择1张加入你的手牌。"
+  },
+  "sts2_regent:Debris": {
+    "NAME": "碎屑",
+    "DESCRIPTION": ""
+  },
+  "sts2_regent:MinionStrike": {
+    "NAME": "仆从打击",
+    "DESCRIPTION": "造成!D!点伤害。 NL 抽1张牌。"
+  },
+  "sts2_regent:MinionDiveBomb": {
+    "NAME": "仆从俯冲",
+    "DESCRIPTION": "造成!D!点伤害。"
+  },
+  "sts2_regent:MinionSacrifice": {
+    "NAME": "仆从捐躯",
+    "DESCRIPTION": "获得!B!点 格挡 。"
+  },
+  "sts2_regent:HiddenCache": {
+    "NAME": "隐秘藏品",
+    "DESCRIPTION": "获得 [S] 。 NL 在下个回合获得 [S] [S] [S] 。",
+    "UPGRADE_DESCRIPTION": "获得 [S] 。 NL 在下个回合获得 [S] [S] [S] [S] 。"
+  },
+  "sts2_regent:IAmInvincible": {
+    "NAME": "所向无敌",
+    "DESCRIPTION": "获得!B!点格挡。 NL 在你的回合结束时，如果这张牌位于抽牌堆顶部，则将其打出。",
+    "UPGRADE_DESCRIPTION": "获得!B!点格挡。 NL 在你的回合结束时，如果这张牌位于抽牌堆顶部，则将其打出。"
+  }
+}

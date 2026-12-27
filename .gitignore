@@ -9,6 +9,7 @@
 /entry/oh_modules/
 /local.properties
 /entry/src/main/resources/rawfile/desktop.bin
+/entry/src/main/resources/rawfile/regent-*.bin
 /dist/
 /results/*.log
 *.hap

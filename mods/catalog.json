@@ -1,0 +1,33 @@
+[
+  {
+    "id": "modthespire", "name": "ModTheSpire", "version": "3.30.3",
+    "file": "ModTheSpire.jar", "workshopId": "1605060445", "requires": [],
+    "sha256": "541B5E8A875D2A404A5A6D54F4A6F814284B0CF71ACB9245239D9C5EF50EA604",
+    "dependencyOnly": true
+  },
+  {
+    "id": "basemod", "name": "BaseMod", "version": "5.56.0",
+    "file": "BaseMod.jar", "workshopId": "1605833019", "requires": ["modthespire"],
+    "sha256": "C3353C10E64C621B723E9FD7D0502DFA796F828B101B68513594A5F5EF83FBAF",
+    "dependencyOnly": true
+  },
+  {
+    "id": "stslib", "name": "StSLib", "version": "2.12.0",
+    "file": "StSLib.jar", "workshopId": "1609158507", "requires": ["basemod"],
+    "sha256": "B71A4934C9EB6C020799F5418B0BEC5E5957879F9A0F8B4F7CE80288F456FF62",
+    "dependencyOnly": true
+  },
+  {
+    "id": "sts2_regent", "name": "储君", "version": "0.1.34",
+    "workshopFile": "Sts1Regent.jar", "workshopId": "3859786314", "requires": ["basemod", "stslib"],
+    "description": "添加可选角色和专属卡牌、遗物"
+  },
+  {
+    "id": "double_speed", "name": "倍速", "version": "",
+    "requires": [], "description": "局内可选 1.5 或 2 倍速"
+  },
+  {
+    "id": "room_restart", "name": "重开本房间", "version": "",
+    "requires": [], "description": "在局内设定中回到进房时的状态"
+  }
+]

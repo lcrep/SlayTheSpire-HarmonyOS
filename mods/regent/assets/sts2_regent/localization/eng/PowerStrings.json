@@ -1,0 +1,32 @@
+{
+  "sts2_regent:Stars": {
+    "NAME": "Stars",
+    "DESCRIPTIONS": [
+      "You have !M! #yStars."
+    ]
+  },
+  "sts2_regent:BladePower": {
+    "NAME": "Sovereign Blade",
+    "DESCRIPTIONS": [
+      "Your Sovereign Blade is empowered."
+    ]
+  },
+  "sts2_regent:StarNextTurnPower": {
+    "NAME": "Star Next Turn",
+    "DESCRIPTIONS": [
+      "At the start of next turn, gain !M! Stars."
+    ]
+  },
+  "sts2_regent:NextTurn": {
+    "NAME": "Next Turn",
+    "DESCRIPTIONS": [
+      "At the start of your next turn, "
+    ]
+  },
+  "sts2_regent:RetainHand": {
+    "NAME": "Convergence",
+    "DESCRIPTIONS": [
+      "Retain your hand this turn."
+    ]
+  }
+}

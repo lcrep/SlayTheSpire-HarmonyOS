@@ -1,0 +1,16 @@
+{
+  "modid": "sts2_regent",
+  "name": "储君",
+  "author_list": [
+    "IDrawFurries"
+  ],
+  "description": "把《杀戮尖塔2》的角色「储君 / The Regent」完整搬进塔1：75 血、99 金币、初始遗物天赋君权；专属资源辉星（Stars），靠「铸造」把伤害灌进君王之剑。",
+  "version": "0.1.34",
+  "sts_version": "12-18-2022",
+  "mts_version": "3.30.0",
+  "dependencies": [
+    "basemod",
+    "stslib"
+  ],
+  "update_json": ""
+}

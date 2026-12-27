@@ -1,0 +1,32 @@
+{
+ "sts2_regent:Stars": {
+  "NAME": "辉星",
+  "DESCRIPTIONS": [
+   "你拥有 !M! 点辉星。"
+  ]
+ },
+ "sts2_regent:BladePower": {
+  "NAME": "君王之剑",
+  "DESCRIPTIONS": [
+   "你的君王之剑获得强化。"
+  ]
+ },
+ "sts2_regent:StarNextTurnPower": {
+  "NAME": "下回合辉星",
+  "DESCRIPTIONS": [
+   "下个回合开始时，获得 !M! 点辉星。"
+  ]
+ },
+ "sts2_regent:NextTurn": {
+  "NAME": "延迟收益",
+  "DESCRIPTIONS": [
+   "在你的下个回合开始时，"
+  ]
+ },
+ "sts2_regent:RetainHand": {
+  "NAME": "汇流",
+  "DESCRIPTIONS": [
+   "本回合结束时保留你的手牌。"
+  ]
+ }
+}

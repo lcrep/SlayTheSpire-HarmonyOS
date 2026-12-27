@@ -35,7 +35,7 @@
 
 ### 依赖
 
-- PowerShell、DevEco Studio 和 HarmonyOS SDK/NDK。
+- DevEco Studio 和 HarmonyOS SDK/NDK。
 - 桌面版 2.3.4 的 `../Slay.the.Spire1-v2.3.4/desktop-1.0.jar`。
 - [移植依赖、Java 库和 Mod 框架](third_party/README.md)及[储君源码与素材](mods/regent/) 已随仓库提供。
 

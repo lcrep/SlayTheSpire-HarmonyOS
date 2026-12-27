@@ -7,7 +7,8 @@
 | [stspsvita](stspsvita/) | [STSPSVita v1.0.4](https://github.com/mmrmagno/stspsvita/tree/fe544133a3c0b94ac2549352a1503bea872adae3) | Java 后端、兼容类、TeaVM 构建工具、图形和字体接口 |
 | [freetype](freetype/) | FreeType 2.13.3 | 字体栅格化。保留 HarmonyOS 的 CMake 构建所需源码、头文件、配置模板和许可文件 |
 | [stb](stb/) | stb_vorbis 1.25 | OGG 音频解码。图片解码使用 STSPSVita 自带的 stb_image 2.30 |
-| [workshop](workshop/) | [四个工坊组件的版本、相对路径和 SHA-256](../mods/catalog.json) | 仅用于储君版的字节码适配和资源打包 |
+| [java](java/) | [29 个 Java 库的版本和 SHA-256](../dependencies.lock.json) | ASM 字节码处理、TeaVM 转译及其依赖 |
+| [workshop](workshop/) | [ModTheSpire、BaseMod、StSLib 的版本、相对路径和 SHA-256](../mods/catalog.json) | 编译内置的储君 Mod 和适配字节码 |
 
 ## STSPSVita 如何参与鸿蒙构建
 
@@ -19,8 +20,8 @@
 
 ## 依赖更新
 
-- Java 构建库由 [锁文件](../dependencies.lock.json) 固定 Maven 坐标和 SHA-256。[恢复脚本](../scripts/restore-deps.ps1) 只将锁定的文件加入类路径，缓存位于 Git 忽略的 `work/deps/java/`。升级时同步检查 ASM、TeaVM 及其传递依赖。
-- 四个 JAR 直接放在 `third_party/workshop/`。只有显式指定 `-Workshop` 时，脚本才按 `mods/catalog.json` 中的 `workshopId` 进入 Steam 工坊的数字子目录。升级储君时，同步更新 JAR、`mods/catalog.json` 和 [展开的素材](../mods/regent/assets/sts2_regent/)。默认打包按 JAR 内路径读取展开文件，选角头像和剑贴图按[项目说明](../README.md)单独处理。构建脚本不会自动覆盖仓库中的文件。
+- 构建和测试直接读取 `third_party/java/`，按[锁文件](../dependencies.lock.json) 离线校验 SHA-256。升级依赖时同步更新 JAR 和锁文件。
+- 三个框架 JAR 直接放在 `third_party/workshop/`。[储君源码和素材](../mods/regent/) 来自 IDrawFurries 的[储君 Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3859786314) 0.1.34，源码由工坊原包反编译整理，保留[原始元数据](../mods/regent/ModTheSpire.json)。原包 SHA-256 为 `548E123167B47E289F41E8CB0AA936A56D7289BDDB8DAC8A5B83506DD3F37FF3`。
 - 原版游戏 JAR、DevEco Studio 和 HarmonyOS SDK/NDK 仍由本机提供。
 
 ## 许可文件

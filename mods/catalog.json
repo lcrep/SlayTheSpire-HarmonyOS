@@ -19,9 +19,12 @@
   },
   {
     "id": "sts2_regent", "name": "储君", "version": "0.1.34",
-    "file": "Sts1Regent.jar", "workshopId": "3859786314", "requires": ["basemod", "stslib"],
-    "sha256": "548E123167B47E289F41E8CB0AA936A56D7289BDDB8DAC8A5B83506DD3F37FF3",
+    "workshopFile": "Sts1Regent.jar", "workshopId": "3859786314", "requires": ["basemod", "stslib"],
     "description": "添加可选角色和专属卡牌、遗物"
+  },
+  {
+    "id": "double_speed", "name": "倍速", "version": "",
+    "requires": [], "description": "局内可选 1.5 或 2 倍速"
   },
   {
     "id": "room_restart", "name": "重开本房间", "version": "",

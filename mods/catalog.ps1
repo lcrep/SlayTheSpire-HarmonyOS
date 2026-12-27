@@ -2,8 +2,9 @@ function Get-ModCatalog {
     $items=Get-Content -LiteralPath "$PSScriptRoot/catalog.json" -Encoding UTF8 -Raw | ConvertFrom-Json
     $seen=@{}
     foreach ($item in $items) {
+        $file=if ($item.file) { $item.file } else { $item.workshopFile }
         if ($item.id -cnotmatch '^[a-z0-9_]+$' -or $seen.ContainsKey($item.id) -or
-            ($item.file -and ($item.file -cnotmatch '^[A-Za-z0-9_-]+\.jar$' -or
+            ($file -and ($file -cnotmatch '^[A-Za-z0-9_-]+\.jar$' -or
                               $item.workshopId -notmatch '^[0-9]+$'))) { throw "Invalid mod entry $($item.id)" }
         foreach ($dep in $item.requires) {
             if (!$seen.ContainsKey($dep)) { throw "List $dep before $($item.id)" }

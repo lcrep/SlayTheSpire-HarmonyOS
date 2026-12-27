@@ -2,8 +2,8 @@ param(
     [string]$Studio='D:\OpenHarmony\DevEco Studio',
     [string]$Ndk='D:\OpenHarmony\command-line-tools\sdk\default\openharmony\native',
     [switch]$PackageOnly,
-    [switch]$Regent,
-    [string]$Workshop
+    [string]$Workshop,
+    [ValidateSet('debug','release')][string]$BuildMode='debug'
 )
 $ErrorActionPreference='Stop'
 Push-Location $PSScriptRoot
@@ -20,21 +20,23 @@ try {
         if ($LASTEXITCODE) {throw 'Header icon crop failed'}
     }
     if (!$PackageOnly) {
-        & ./prepare.ps1 -Jdk $env:JAVA_HOME -Regent:$Regent -Workshop $Workshop
+        & ./prepare.ps1 -Jdk $env:JAVA_HOME -Workshop $Workshop
         & ./assets.ps1
         foreach ($arch in 'x86_64','arm64-v8a') {
             & ./native.ps1 -Arch $arch -Ndk $Ndk
         }
     }
-    $linked=Select-String -Path work/gen/all.txt -SimpleMatch 'classes/com/stsvita/backend/RegentRuntime.c' -Quiet
+    if (!(Select-String -Path work/gen/all.txt -SimpleMatch 'classes/com/stsvita/backend/RegentRuntime.c' -Quiet)) {
+        throw 'Missing Regent runtime. Run the full build before packaging.'
+    }
     $modRaw='entry/src/main/resources/rawfile/regent-0.1.34.bin'
     if (Test-Path $modRaw) { throw "Unexpected staged file: $modRaw" }
-    if ($linked) { Move-Item -LiteralPath work/regent/regent.bin -Destination $modRaw }
+    Move-Item -LiteralPath work/regent/regent.bin -Destination $modRaw
     try {
-        hvigorw assembleHap --mode module -p product=default -p module=entry@default -p buildMode=debug --daemon
+        hvigorw assembleHap --mode module -p product=default -p module=entry@default -p "buildMode=$BuildMode" --daemon
         if ($LASTEXITCODE) {throw 'Hvigor build failed'}
     } finally {
-        if ($linked) { Move-Item -LiteralPath $modRaw -Destination work/regent/regent.bin }
+        Move-Item -LiteralPath $modRaw -Destination work/regent/regent.bin
     }
 } finally {
     $env:JAVA_HOME=$oldJava

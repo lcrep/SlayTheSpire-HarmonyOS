@@ -190,7 +190,7 @@ class ModClicks {
         var rows=ModMenu.class.getDeclaredField("rows");
         panel.setAccessible(true);
         rows.setAccessible(true);
-        check(((Hitbox[])rows.get(panel.get(null))).length==2,"dependency rows should be hidden");
+        check(((Hitbox[])rows.get(panel.get(null))).length==3,"dependency rows should be hidden");
         tap(0,-55); // Regent
         tap(440,-205);
         check(flushes==1 && prefs.getBoolean(restart,false) && prefs.getBoolean(regent,false),"enable Regent");
@@ -198,17 +198,27 @@ class ModClicks {
         for (String id:List.of("modthespire","basemod","stslib"))
             check(!prefs.getBoolean("HARMONY_MOD_"+id,false),"saved hidden preference "+id);
         button.buttonEffect();
-        tap(0,130); // Restart
+        CardCrawlGame.mode=CardCrawlGame.GameMode.GAMEPLAY;
+        check(ModMenu.gameDelta(0.02f)==0.02f,"speed must default off");
+        tap(0,130);
+        check(ModMenu.gameDelta(0.02f)==0.02f,"unsaved speed");
+        tap(0,240); // Restart
         tap(440,-205);
         check(!prefs.getBoolean(restart,true) && prefs.getBoolean(regent,false),"independent switches");
         check(VitaNatives.restarts==1,"built-in toggle must not restart");
+        check(ModMenu.gameDelta(0.02f)==0.04f,"gameplay speed");
+        CardCrawlGame.mode=CardCrawlGame.GameMode.CHAR_SELECT;
+        check(ModMenu.gameDelta(0.02f)==0.02f,"menu speed");
+        CardCrawlGame.mode=CardCrawlGame.GameMode.GAMEPLAY;
         RoomRestart.capture("ignored",null); // disabled hook must not touch the save
         button.buttonEffect();
+        tap(0,240);
         tap(0,130);
         tap(-440,-205);
+        check(ModMenu.gameDelta(0.02f)==0.04f,"cancel speed");
         check(flushes==2 && !prefs.getBoolean(restart,true),"cancel wrote settings");
         button.buttonEffect();
-        tap(0,130);
+        tap(0,240);
         InputHelper.pressedEscape=true;
         menu.update();
         check(!InputHelper.pressedEscape && !ModMenu.update(menu) && flushes==2,"escape did not cancel");
@@ -216,12 +226,27 @@ class ModClicks {
         tap(0,-205);
         tap(440,-205);
         check(!prefs.getBoolean(regent,true) && !prefs.getBoolean(restart,true),"disable all");
+        check(ModMenu.gameDelta(0.02f)==0.02f,"disable speed");
         check(VitaNatives.restarts==2,"disable Regent must restart");
         button.buttonEffect();
-        tap(0,130);
+        tap(0,240);
         tap(440,-205);
         check(prefs.getBoolean(restart,false) && !ModMenu.update(menu),"restart re-enable or modal dismissal");
-        System.out.println("PASS Mods "+width+"x"+Settings.HEIGHT+" two rows, defaults, save, cancel, disable all");
+        for (int i=0;i<2;i++) {
+            button.buttonEffect();
+            tap(140+i*230,130);
+            tap(440,-205);
+            float factor=i==0 ? 1.5f : 2f;
+            check(ModMenu.gameDelta(0.02f)==0.02f*factor,"saved speed "+factor);
+            check(ModMenu.gameDelta(1f/30f)<=0.1f,"stall guard");
+        }
+        button.buttonEffect();
+        tap(140,130);
+        tap(-440,-205);
+        check(ModMenu.gameDelta(0.02f)==0.04f && VitaNatives.restarts==2,"cancel rate or unexpected restart");
+        prefs.putInteger("HARMONY_MOD_speed_percent",300);
+        check(ModMenu.gameDelta(0.02f)==0.04f,"unsupported rate must fall back to 2x");
+        System.out.println("PASS Mods "+width+"x"+Settings.HEIGHT+" two speeds, defaults, save, cancel, disable all");
         testPreview();
         testHistory();
     }

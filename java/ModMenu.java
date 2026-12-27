@@ -24,6 +24,12 @@ public final class ModMenu {
 
     private static ModMenu panel;
 
+    public static float gameDelta(float delta) {
+        var prefs=CardCrawlGame.saveSlotPref;
+        if (CardCrawlGame.mode!=CardCrawlGame.GameMode.GAMEPLAY || !ModSelection.speedEnabled(prefs)) return delta;
+        return delta*(ModSelection.savedRate(prefs)/100f);
+    }
+
     // Run before any Workshop initialization, including after a native crash.
     public static void applyRecovery() {
         var request=Gdx.files.local(".disable-mods");
@@ -51,6 +57,8 @@ public final class ModMenu {
     private final float cx=Settings.WIDTH/2f, cy=Settings.HEIGHT/2f;
     private final ModSelection draft=new ModSelection(CardCrawlGame.saveSlotPref);
     private final Hitbox[] rows=new Hitbox[ModCatalog.ITEMS.length];
+    private final Hitbox[] rates=new Hitbox[ModSelection.RATES.length];
+    private int speedRow;
     private final Hitbox cancel=box(-440,-205,300,110);
     private final Hitbox clear=box(0,-205,300,110);
     private final Hitbox save=box(440,-205,300,110);
@@ -59,7 +67,12 @@ public final class ModMenu {
         // Only player-facing features are in ModCatalog.
         for (int i=0;i<rows.length;i++) {
             int row=rows.length-1-i;
-            rows[i]=box(0,row==0 ? 130 : -55-(row-1)*110,1220,104);
+            int y=row<2 ? 240-row*110 : -55-(row-2)*110;
+            if (ModSelection.SPEED.equals(ModCatalog.ITEMS[i].id)) {
+                speedRow=i;
+                rows[i]=box(-295,y,630,104);
+                for (int j=0;j<rates.length;j++) rates[j]=box(140+j*230,y,210,88);
+            } else rows[i]=box(0,y,1220,104);
         }
     }
 
@@ -102,6 +115,10 @@ public final class ModMenu {
             draft.disableAll();
         } else {
             for (int i=0;i<rows.length;i++) if (clicked(rows[i])) draft.toggle(i);
+            for (int j=0;j<rates.length;j++) if (clicked(rates[j])) {
+                draft.rate=ModSelection.RATES[j];
+                if (!draft.selected(speedRow)) draft.toggle(speedRow);
+            }
         }
     }
 
@@ -109,7 +126,10 @@ public final class ModMenu {
         if (panel!=null) panel.draw(batch);
     }
 
-    private static String workshopStatus() { return "当前版本仅保存工坊选项，暂不加载"; }
+    private static String workshopStatus() {
+        return ModSelection.regentEnabled(CardCrawlGame.saveSlotPref)
+            ? "储君已启用 · 修改后重启游戏生效" : "储君未启用 · 修改后重启游戏生效";
+    }
 
     private void rect(SpriteBatch batch,Color color,float x,float y,float w,float h) {
         batch.setColor(color);
@@ -126,9 +146,9 @@ public final class ModMenu {
     private void draw(SpriteBatch batch) {
         batch.setColor(0,0,0,0.72f);
         batch.draw(ImageMaster.WHITE_SQUARE_IMG,0,0,Settings.WIDTH,Settings.HEIGHT);
-        rect(batch,FRAME,cx,cy,1320*scale,600*scale);
-        rect(batch,INK,cx,cy,1312*scale,592*scale);
-        FontHelper.renderFontCentered(batch,FontHelper.panelNameFont,"Mods",cx,cy+238*scale,Settings.GOLD_COLOR);
+        rect(batch,FRAME,cx,cy+55*scale,1320*scale,710*scale);
+        rect(batch,INK,cx,cy+55*scale,1312*scale,702*scale);
+        FontHelper.renderFontCentered(batch,FontHelper.panelNameFont,"Mods",cx,cy+348*scale,Settings.GOLD_COLOR);
         FontHelper.renderFontLeft(batch,FontHelper.tipBodyFont,"创意工坊",cx-594*scale,cy+38*scale,Settings.GOLD_COLOR);
         FontHelper.renderFontRightAligned(batch,FontHelper.tipBodyFont,workshopStatus(),
             cx+594*scale,cy+38*scale,MUTED);
@@ -136,7 +156,7 @@ public final class ModMenu {
             Hitbox hb=rows[i];
             var item=ModCatalog.ITEMS[i];
             boolean on=draft.selected(i);
-            rect(batch,hb.hovered ? HOVER : ROW,cx,hb.cY,hb.width,hb.height);
+            rect(batch,hb.hovered ? HOVER : ROW,cx,hb.cY,1220*scale,hb.height);
             batch.setColor(Color.WHITE);
             float x=cx-582*scale,y=hb.cY-30*scale;
             batch.draw(ImageMaster.OPTION_TOGGLE,x,y,60*scale,60*scale);
@@ -145,7 +165,12 @@ public final class ModMenu {
                 on ? Settings.GOLD_COLOR : Settings.CREAM_COLOR);
             FontHelper.renderFontLeft(batch,FontHelper.tipBodyFont,
                 item.version.isEmpty() ? "内置" : item.version,cx-184*scale,hb.cY,MUTED);
-            FontHelper.renderFontLeft(batch,FontHelper.tipBodyFont,item.description,cx-34*scale,hb.cY,MUTED);
+            if (i==speedRow) {
+                for (int j=0;j<rates.length;j++) {
+                    int rate=ModSelection.RATES[j];
+                    action(batch,rates[j],rate==150 ? "1.5x" : (rate/100)+"x",draft.rate==rate);
+                }
+            } else FontHelper.renderFontLeft(batch,FontHelper.tipBodyFont,item.description,cx-34*scale,hb.cY,MUTED);
             String status=item.version.isEmpty() ? (on ? "开启" : "关闭") : (on ? "已选" : "未选");
             FontHelper.renderFontRightAligned(batch,FontHelper.tipBodyFont,status,
                 cx+580*scale,hb.cY,on ? Settings.GREEN_TEXT_COLOR : MUTED);

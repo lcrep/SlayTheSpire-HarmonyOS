@@ -23,7 +23,7 @@ public final class BladeVfx {
 
     public static void reset() {
         active=false;
-        time=age=flash=strike=power=0;
+        time=age=flash=strike=targetX=targetY=power=0;
     }
 
     public static void forge(int damage) {

@@ -58,7 +58,7 @@ public final class RegentRuntime {
     public static void start() {
         var prefs=CardCrawlGame.saveSlotPref;
         // The pinned dependencies follow the character. Ignore legacy per-library switches.
-        if (prefs==null || !prefs.getBoolean("HARMONY_MOD_sts2_regent",false)) return;
+        if (!ModSelection.regentEnabled(prefs)) return;
         BaseMod.initialize();
         com.evacipated.cardcrawl.mod.stslib.StSLib.initialize();
         RegentMod.initialize();

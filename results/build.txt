@@ -1,9 +1,9 @@
-HAP SHA256 A8023A9B7949FC256F8112C8419B7D2B921112B8074816A5E9114A6633EDB8DC
-HAP bytes 495700355
-Bundle org.local.slaythespire 1.1.0 (1001000), packaged icon matches app_icon.png
+HAP SHA256 11CE3642671C7CD66E31EE8AC33804C70A0F056235E6F9A1F1DB618720651E34
+HAP bytes 495653411
+Bundle org.local.slaythespire 1.1.1 (1001001), packaged icon matches app_icon.png
 Regent cache key, 336 resources and all eleven BladeVfx textures verified.
-libs/x86_64/libslaythespire.so 32719016 bytes, ELF machine 62
-libs/arm64-v8a/libslaythespire.so 33355040 bytes, ELF machine 183
+libs/x86_64/libslaythespire.so 32707616 bytes, ELF machine 62
+libs/arm64-v8a/libslaythespire.so 33341976 bytes, ELF machine 183
 Embedded resource pack and both native libraries match the local build.
 TeaVM C inputs 3536, com/megacrit entries 2096
 Resource pack 393808411 bytes SHA256 A9E35C25678CF3BB7B0F139668F51A61840E4151A195C6851F14F69CB4638CC7

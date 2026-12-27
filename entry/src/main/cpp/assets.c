@@ -124,7 +124,7 @@ static bool regent_assets(Input *file, const char *dir) {
 bool menu_assets(NativeResourceManager *mgr,const char *dir) {
     if (!base_assets(mgr,dir)) return false;
     Input file={.raw=OH_ResourceManager_OpenRawFile(mgr,"regent-0.1.34.bin")};
-    if (!file.raw) return true;
+    if (!file.raw) { LOG("Missing regent-0.1.34.bin");return false; }
     bool ok=regent_assets(&file,dir);
     OH_ResourceManager_CloseRawFile(file.raw);
     return ok;

@@ -1,4 +1,4 @@
-param([string]$Jdk='D:\OpenHarmony\DevEco Studio\jbr',[switch]$Regent,[string]$Workshop)
+param([string]$Jdk='D:\OpenHarmony\DevEco Studio\jbr',[string]$Workshop)
 $ErrorActionPreference='Stop'
 Push-Location $PSScriptRoot
 try {
@@ -30,6 +30,11 @@ foreach($file in 'VitaLauncher','backend/VitaFiles','backend/VitaAudio','backend
     $s=(Get-Content $p -Raw -Encoding UTF8).Replace('112 * 1024 * 1024','256 * 1024 * 1024')
     if ($file -eq '../megacrit/cardcrawl/helpers/AsyncSaver') {
         $s=$s.Replace('if (BuildFlags.BENCH && filepath.indexOf('':'') < 0) {','if (!new java.io.File(filepath).isAbsolute()) {').Replace('filepath = "bench/" + filepath;', 'filepath = com.stsvita.backend.VitaFiles.DATA + filepath;')
+    }
+    if ($file -eq 'backend/VitaGraphics') {
+        $clock='deltaTime = Math.min(rawDeltaTime, MAX_DELTA);'
+        if (!$s.Contains($clock)) { throw 'Unexpected graphics clock' }
+        $s=$s.Replace($clock,'deltaTime = ModMenu.gameDelta(Math.min(rawDeltaTime, MAX_DELTA));')
     }
     if ($file -eq 'backend/VitaAudio') {
         # Explicit pause is not a natural track completion.
@@ -130,25 +135,41 @@ if ($LASTEXITCODE) { throw 'Name dialog layout adaptation failed' }
 & "$Jdk/bin/java.exe" -cp "work/classes;$deps" MobileLayout $jar work/classes
 if ($LASTEXITCODE) { throw 'Mobile layout adaptation failed' }
 $aotPath="work/classes;$jar;$deps"
-if ($Regent) {
-    & ./prepare-regent.ps1 -Workshop $Workshop
-    # Both Workshop popup patches read the displayed card, including during
-    # upgrade preview. Manifest.java only includes fields needed by save data.
-    Add-Content -LiteralPath work/classes/stsvita-reflect.txt -Encoding Ascii -Value @(
-        'com.megacrit.cardcrawl.screens.SingleCardViewPopup card'
-        'com.megacrit.cardcrawl.cards.DescriptionLine cachedTokenizedTextCN'
-    )
-    $mods=Get-Content work/regent/inputs.json -Raw -Encoding UTF8 | ConvertFrom-Json
-    $modPath=$mods.psobject.properties.Value.path -join ';'
-    $overlay='work/regent/linked'
-    & "$Jdk/bin/javac.exe" --release 17 -proc:none -encoding UTF-8 -cp "$modPath;$aotPath" -d $overlay mods/regent/*.java
-    if ($LASTEXITCODE) { throw 'Regent bridge compilation failed' }
-    & "$Jdk/bin/java.exe" -cp "$aotPath;$modPath;$overlay" LinkRegent $overlay $mods.sts2_regent.path
-    if ($LASTEXITCODE) { throw 'Regent binding failed' }
-    $aotPath="$overlay;$aotPath;$modPath"
-    & "$Jdk/bin/java.exe" -Xverify:all -cp $aotPath tests/RegentTest.java $overlay
-    if ($LASTEXITCODE) { throw 'Regent compatibility check failed' }
+& ./prepare-regent.ps1 -Workshop $Workshop
+# Both Workshop popup patches read the displayed card, including during
+# upgrade preview. Manifest.java only includes fields needed by save data.
+Add-Content -LiteralPath work/classes/stsvita-reflect.txt -Encoding Ascii -Value @(
+    'com.megacrit.cardcrawl.screens.SingleCardViewPopup card'
+    'com.megacrit.cardcrawl.cards.DescriptionLine cachedTokenizedTextCN'
+)
+$mods=Get-Content work/regent/inputs.json -Raw -Encoding UTF8 | ConvertFrom-Json
+$modPath=($mods.psobject.properties.Value | Where-Object path | ForEach-Object path) -join ';'
+$regentPath=$mods.sts2_regent.path
+$overlay='work/regent/linked'
+$classes='work/regent/classes'
+# Never link stale classes when switching between source and Workshop builds.
+foreach ($output in $classes,$overlay) {
+    if (Test-Path -LiteralPath $output) {
+        Get-ChildItem -LiteralPath $output -Recurse -File -Filter '*.class' |
+            ForEach-Object { Remove-Item -LiteralPath $_.FullName }
+    }
 }
+if ($mods.sts2_regent.source) {
+    $sources=Get-ChildItem -LiteralPath $mods.sts2_regent.source -Recurse -File -Filter '*.java'
+    # Match the original Java 8 bytecode before applying the HarmonyOS bindings.
+    & "$Jdk/bin/javac.exe" --release 8 -Xlint:-options -proc:none -encoding UTF-8 -cp "$jar;$modPath" -d $classes $sources.FullName
+    if ($LASTEXITCODE) { throw 'Regent source compilation failed' }
+    $regentPath=$classes
+    $modPath="$modPath;$classes"
+}
+& "$Jdk/bin/javac.exe" --release 17 -proc:none -encoding UTF-8 -cp "$modPath;$aotPath" -d $overlay mods/regent/*.java
+if ($LASTEXITCODE) { throw 'Regent bridge compilation failed' }
+& "$Jdk/bin/java.exe" -cp "$aotPath;$modPath;$overlay" LinkRegent $overlay $regentPath
+if ($LASTEXITCODE) { throw 'Regent binding failed' }
+$aotPath="$overlay;$aotPath;$modPath"
+$testPath=if ($Workshop) { $aotPath } else { "$aotPath;mods/regent/assets" }
+& "$Jdk/bin/java.exe" -Xverify:all -cp $testPath tests/RegentTest.java $overlay
+if ($LASTEXITCODE) { throw 'Regent compatibility check failed' }
 & "$Jdk/bin/java.exe" -Xmx5g -XX:ActiveProcessorCount=6 -XX:+UnlockExperimentalVMOptions -XX:hashCode=2 -cp $aotPath com.stsvita.build.BuildVita $jar work/gen *> work/aot.log
 if ($LASTEXITCODE) { throw 'TeaVM failed, see work/aot.log' }
 } finally { Pop-Location }

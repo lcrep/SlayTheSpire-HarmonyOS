@@ -1,5 +1,7 @@
 import javassist.*;
 import javassist.expr.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 import java.util.jar.JarFile;
 
@@ -62,8 +64,6 @@ public final class LinkRegent {
                     call.replace("{ $proceed($$); "+RT+".start(); }");
             }
         });
-        method("com.stsvita.backend.ModMenu","workshopStatus",0).insertAfter(
-            "$_="+RT+".enabled ? \"储君已注册 · 修改后重启游戏生效\" : \"实验版 · 保存后重启游戏生效\";");
     }
 
     void content() throws Exception {
@@ -106,7 +106,18 @@ public final class LinkRegent {
             "if (card instanceof sts2regent.cards.RegentCard) {"+star+"}");
     }
 
-    void cards(String jar) throws Exception {
+    static List<String> classPaths(Path input) throws Exception {
+        if (Files.isDirectory(input)) {
+            try (var files=Files.walk(input.resolve("sts2regent"))) {
+                return files.map(p->input.relativize(p).toString().replace('\\','/')).sorted().toList();
+            }
+        }
+        try (var jar=new JarFile(input.toFile())) {
+            return jar.stream().map(e->e.getName()).toList();
+        }
+    }
+
+    void cards(String input) throws Exception {
         // Vanilla only recognizes the original colors for frames and energy tokens.
         // RegentCard draws its own orb for the resulting [R] token. Keep the actual
         // card color untouched so reward pools still see REGENT_ORANGE.
@@ -141,29 +152,26 @@ public final class LinkRegent {
             " portraitImg=basemod.abstracts.CustomCard.getPortraitImage((basemod.abstracts.CustomCard)card); return; }");
         var card=pool.get("sts2regent.cards.RegentCard");
         int factories=0;
-        try (var file=new JarFile(jar)) {
-            for (var e:Collections.list(file.entries())) {
-                String path=e.getName();
-                if (!path.startsWith("sts2regent/") || !path.endsWith(".class")) continue;
-                CtClass c=pool.get(path.substring(0,path.length()-6).replace('/','.'));
-                c.instrument(new ExprEditor(){
-                    public void edit(MethodCall call) throws CannotCompileException {
-                        if (call.getClassName().equals("java.lang.Class") && call.getMethodName().equals("getResourceAsStream")) {
-                            call.replace("{ $_="+RT+".stream($0,$1); }");
-                            changed.put(c.getName(),c);
-                        }
+        for (String path:classPaths(Path.of(input))) {
+            if (!path.startsWith("sts2regent/") || !path.endsWith(".class")) continue;
+            CtClass c=pool.get(path.substring(0,path.length()-6).replace('/','.'));
+            c.instrument(new ExprEditor(){
+                public void edit(MethodCall call) throws CannotCompileException {
+                    if (call.getClassName().equals("java.lang.Class") && call.getMethodName().equals("getResourceAsStream")) {
+                        call.replace("{ $_="+RT+".stream($0,$1); }");
+                        changed.put(c.getName(),c);
                     }
-                });
-                if (c==card || !c.subtypeOf(card) || Modifier.isAbstract(c.getModifiers())) continue;
-                if (Arrays.stream(c.getDeclaredMethods()).anyMatch(m->m.getName().equals("makeCopy"))) continue;
-                c.getDeclaredConstructor(new CtClass[0]);
-                var copy=CtNewMethod.copy(card.getDeclaredMethod("makeCopy"),c,null);
-                copy.setBody("{ "+c.getName()+" result=new "+c.getName()+"();"+
-                    " if(this.upgraded) result.upgrade(); result.syncKeywords(); return result; }");
-                c.addMethod(copy);
-                changed.put(c.getName(),c);
-                factories++;
-            }
+                }
+            });
+            if (c==card || !c.subtypeOf(card) || Modifier.isAbstract(c.getModifiers())) continue;
+            if (Arrays.stream(c.getDeclaredMethods()).anyMatch(m->m.getName().equals("makeCopy"))) continue;
+            c.getDeclaredConstructor(new CtClass[0]);
+            var copy=CtNewMethod.copy(card.getDeclaredMethod("makeCopy"),c,null);
+            copy.setBody("{ "+c.getName()+" result=new "+c.getName()+"();"+
+                " if(this.upgraded) result.upgrade(); result.syncKeywords(); return result; }");
+            c.addMethod(copy);
+            changed.put(c.getName(),c);
+            factories++;
         }
         System.out.println("Direct card factories: "+factories);
     }
@@ -184,6 +192,10 @@ public final class LinkRegent {
         });
         if (patched[0]!=1) throw new IllegalStateException("Unexpected settlement unlock calls: "+patched[0]);
         String fx="com.stsvita.backend.BladeVfx.";
+        // The next room can render in COMBAT before the first pre-draw callback.
+        // Clear only the visual here. Event fights can also reuse a map node.
+        method(".dungeons.AbstractDungeon","setCurrMapNode",1).insertBefore(fx+"reset();");
+        method(".characters.AbstractPlayer","preBattlePrep",0).insertBefore(fx+"reset();");
         method("sts2regent.util.Forge","resetCombat",0).insertAfter(ON+fx+"reset();");
         method("sts2regent.cards.SovereignBlade","forgeBy",1).insertAfter(ON+fx+"forge(this.baseDamage);");
         method("sts2regent.cards.SovereignBlade","use",2).insertBefore(ON+fx+"attack(this.baseDamage,$2);");

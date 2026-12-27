@@ -1,5 +1,6 @@
 # Preserve upstream snapshots and the exact resource bytes across checkouts.
 third_party/** -text
+third_party/java/*.jar binary
 third_party/workshop/*.jar binary
 mods/regent/assets/** -text
 mods/regent/assets/**/*.skel binary

@@ -1,10 +1,10 @@
-# Restore the exact build classpath. Only Maven libraries belong in this cache.
+# Use the checked-in JARs. Restoring files requires an explicit source.
 param(
-    [string]$Repository='https://repo.maven.apache.org/maven2',
+    [string]$Repository,
     [string]$SourceDirectory,
     [switch]$Offline,
     [switch]$PrintClasspath,
-    [string]$CacheDir="$PSScriptRoot/../work/deps/java"
+    [string]$CacheDir="$PSScriptRoot/../third_party/java"
 )
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
@@ -32,8 +32,8 @@ foreach ($entry in $lock.psobject.Properties) {
     try {
         if ($SourceDirectory) {
             Copy-Item -LiteralPath (Join-Path $SourceDirectory $name) -Destination $tmp
-        } elseif ($Offline) {
-            throw "Missing or corrupt $name in $cache. Run scripts/restore-deps.ps1 online or with -SourceDirectory."
+        } elseif ($Offline -or !$Repository) {
+            throw "Missing or corrupt $name in $cache. Restore it from Git or specify -SourceDirectory or -Repository."
         } else {
             $url="$($Repository.TrimEnd('/'))/$group/$artifact/$version/$name"
             Write-Host "Restoring $name"

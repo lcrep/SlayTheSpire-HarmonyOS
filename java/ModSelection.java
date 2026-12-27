@@ -18,12 +18,31 @@ final class ModSelection {
 
     private static final String PREFIX="HARMONY_MOD_";
     private static final String RESTART="room_restart";
+    static final String SPEED="double_speed";
+    private static final String RATE=PREFIX+"speed_percent";
+    static final int[] RATES={150,200};
+    int rate;
+
+    static int savedRate(Prefs prefs) {
+        int value=prefs.getInteger(RATE,200);
+        for (int rate:RATES) if (rate==value) return rate;
+        return 200;
+    }
+
+    static boolean speedEnabled(Prefs prefs) {
+        return prefs!=null && prefs.getBoolean(PREFIX+SPEED,false);
+    }
 
     static boolean restartEnabled(Prefs prefs) {
         return prefs==null || prefs.getBoolean(PREFIX+RESTART,true);
     }
 
+    static boolean regentEnabled(Prefs prefs) {
+        return prefs!=null && prefs.getBoolean(PREFIX+"sts2_regent",false);
+    }
+
     ModSelection(Prefs prefs) {
+        rate=savedRate(prefs);
         // Stable IDs keep choices independent of catalog order and version changes.
         for (int i=0;i<selected.length;i++) {
             String id=ModCatalog.ITEMS[i].id;
@@ -36,7 +55,7 @@ final class ModSelection {
     boolean needsRestart(Prefs prefs) {
         for (int i=0;i<selected.length;i++) {
             String id=ModCatalog.ITEMS[i].id;
-            if (!id.equals(RESTART) && selected[i]!=prefs.getBoolean(PREFIX+id,false)) return true;
+            if (!id.equals(RESTART) && !id.equals(SPEED) && selected[i]!=prefs.getBoolean(PREFIX+id,false)) return true;
         }
         return false;
     }
@@ -50,6 +69,7 @@ final class ModSelection {
     }
 
     void save(Prefs prefs) {
+        prefs.putInteger(RATE,rate);
         for (int i=0;i<selected.length;i++) prefs.putBoolean(PREFIX+ModCatalog.ITEMS[i].id,selected[i]);
         prefs.flush();
     }
